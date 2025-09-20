@@ -1,0 +1,13 @@
+{
+  "defaultProvider": "gemini",
+  "apiKeys": {
+    "openai": "your-openai-api-key-here",
+    "gemini": "your-gemini-api-key-here", 
+    "claude": "your-claude-api-key-here"
+  },
+  "settings": {
+    "autoTest": true,
+    "saveAnswers": true,
+    "enableVoice": false
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "sap-discovery-questionnaire",
+  "version": "1.0.0",
+  "description": "SAP Discovery Questionnaire Desktop App with Multi-AI Provider Support",
+  "main": "main.js",
+  "scripts": {
+    "start": "npx electron .",
+    "dev": "NODE_ENV=development npx electron .",
+    "build": "electron-builder",
+    "dist": "electron-builder --publish=never"
+  },
+  "keywords": ["sap", "questionnaire", "ai", "electron"],
+  "author": "SAP Discovery Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  },
+  "build": {
+    "appId": "com.sapdiscovery.questionnaire",
+    "productName": "SAP Discovery Questionnaire",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/electron/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    }
+  }
+}
