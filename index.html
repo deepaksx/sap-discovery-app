@@ -1141,65 +1141,75 @@ Respond with JSON:
 }`,
 
         "Business Context & Strategic Drivers": `
-Analyze the business context information and identify strategic gaps.
+Analyze the business context information and identify strategic gaps. Focus on OBJECTIVE, MEASURABLE data points.
 
 RESPONSES:
 ${context}
 
-For effective SAP discovery, we need clear understanding of:
-1. BUSINESS STRATEGY: Goals, drivers, market position
-2. STRATEGIC INITIATIVES: Growth plans, transformation goals
-3. STAKEHOLDER EXPECTATIONS: Success criteria, constraints
-4. BUSINESS PRIORITIES: Key focus areas, critical requirements
+For effective SAP discovery, we need SPECIFIC, QUANTIFIABLE information about:
+1. FINANCIAL METRICS: Annual revenue, growth rates, profit margins, cost structure
+2. OPERATIONAL SCALE: Transaction volumes, employee count, customer base, product lines
+3. MARKET POSITION: Market share, competitive landscape, geographic presence
+4. BUSINESS MODEL: Revenue streams, pricing models, customer segments
+5. REGULATORY ENVIRONMENT: Compliance requirements, reporting obligations, industry standards
 
-Identify missing strategic context that would impact SAP solution design.
+Generate OBJECTIVE follow-up questions that extract specific numbers, processes, and factual requirements.
+Avoid vague questions. Focus on measurable business criteria that impact SAP solution design.
 
 Respond with JSON:
 {
   "completionScore": 75,
   "criticalGaps": [
     {
-      "category": "Strategic Goals",
-      "missing": "Specific growth targets and timelines",
-      "impact": "medium",
-      "suggestedQuestion": "What are your specific growth targets for the next 3-5 years?"
+      "category": "Financial Scale",
+      "missing": "Annual revenue and transaction volumes",
+      "impact": "high",
+      "suggestedQuestion": "What is your annual revenue and typical monthly transaction volume?"
     }
   ],
   "followUpQuestions": [
-    "What are the primary business drivers for this SAP implementation?",
-    "How do you measure success in your key business areas?"
+    "What is your annual revenue and how has it grown over the past 3 years?",
+    "How many transactions (orders, invoices, payments) do you process monthly?",
+    "What are your main revenue streams and what percentage does each represent?",
+    "What specific compliance requirements (SOX, IFRS, local tax) must you meet?",
+    "How many employees do you have in finance, operations, and other key functions?"
   ],
   "recommendAction": "followUp"
 }`,
 
         "Current Systems & Operations": `
-Analyze current systems information for operational gaps.
+Analyze current systems information for operational gaps. Focus on SPECIFIC TECHNICAL and OPERATIONAL details.
 
 RESPONSES:
 ${context}
 
-For SAP implementation planning, we need comprehensive understanding of:
-1. TECHNOLOGY LANDSCAPE: Current systems, integrations, data flows
-2. OPERATIONAL PROCESSES: Key business processes, pain points
-3. SYSTEM CAPABILITIES: Functionality gaps, limitations
-4. INTEGRATION COMPLEXITY: Inter-system dependencies
+For SAP implementation planning, we need CONCRETE, TECHNICAL information about:
+1. SYSTEM INVENTORY: Specific software names, versions, vendors, user counts
+2. DATA VOLUMES: Number of records, file sizes, transaction rates, backup sizes
+3. INTEGRATION METHODS: APIs, file transfers, manual processes, frequency
+4. PERFORMANCE METRICS: Response times, downtime, capacity utilization
+5. PROCESS VOLUMES: Orders/day, invoices/month, reports generated, approval cycles
 
-Identify missing operational context critical for SAP design.
+Generate SPECIFIC follow-up questions that extract measurable system and process data.
+Ask for exact numbers, system names, technical specifications, and quantifiable process metrics.
 
 Respond with JSON:
 {
   "completionScore": 70,
   "criticalGaps": [
     {
-      "category": "System Integration",
-      "missing": "Current integration methods and data flows",
+      "category": "System Specifications",
+      "missing": "Specific system names, versions, and user counts",
       "impact": "high",
-      "suggestedQuestion": "How do your current systems share data with each other?"
+      "suggestedQuestion": "What are the specific names and versions of your current ERP, CRM, and financial systems?"
     }
   ],
   "followUpQuestions": [
-    "Which current system processes work well and should be preserved?",
-    "What are your most critical system integration points?"
+    "What specific systems do you currently use (names, versions, vendors) for ERP, CRM, financials?",
+    "How many users are on each system and what are their primary functions?",
+    "What is your average daily transaction volume (orders, invoices, payments, shipments)?",
+    "What specific integration methods connect your systems (APIs, file transfers, manual)?",
+    "What are your current system response times and any performance issues you experience?"
   ],
   "recommendAction": "followUp"
 }`
@@ -1404,6 +1414,55 @@ Respond with JSON:
       updateSummaryFooterButtons(gapAnalysis.recommendAction, gapAnalysis.completionScore);
     }
 
+    // Generate contextual sample answers for follow-up questions
+    async function generateContextualSampleAnswers(question) {
+      try {
+        // Get context from current project answers
+        const context = currentProject.answers?.slice(-3).map(a =>
+          `Q: ${a.question}\nA: ${a.answer}`
+        ).join('\n\n') || 'No previous context available';
+
+        const prompt = `You are helping a business user answer a specific SAP discovery question.
+Based on their business context, generate 3 SPECIFIC, MEASURABLE sample answers with exact numbers and details.
+
+QUESTION: ${question}
+
+BUSINESS CONTEXT:
+${context}
+
+Generate 3 realistic sample answers that include:
+- Specific numbers, percentages, or quantities
+- Exact system names, versions, or technical details
+- Concrete business metrics or operational data
+- Realistic industry-appropriate values
+
+Each answer should be 1-2 sentences with specific, actionable information.
+
+Respond with JSON:
+{
+  "samples": [
+    "Annual revenue $25M, growing 12% yearly; Process 1,500 orders/month, 400 invoices/week",
+    "Current systems: SAP ECC 6.0 (120 users), Salesforce (35 users), Oracle Financials 11g",
+    "Monthly close takes 6 days, requires SOX compliance, GAAP reporting to 3 locations"
+  ]
+}`;
+
+        const response = await callAI(prompt, true);
+        if (response && response.samples) {
+          return response.samples;
+        }
+      } catch (error) {
+        debugLog('Error generating sample answers:', error);
+      }
+
+      // Fallback generic samples
+      return [
+        "Annual revenue: $50M, growing 15% annually; Process 2,000 orders/month, 500 invoices/week",
+        "Current ERP: SAP ECC 6.0 with 150 users; CRM: Salesforce Professional, 25 sales users",
+        "Compliance: SOX reporting, monthly financial close takes 8 days, requires IFRS standards"
+      ];
+    }
+
     // Follow-up question interface functions
     function startFollowUpMode(questions) {
       currentFollowUpQuestions = questions || [];
@@ -1471,6 +1530,9 @@ Respond with JSON:
       const question = currentFollowUpQuestions[currentFollowUpIndex];
       const questionContent = document.getElementById('follow-up-question-content');
 
+      // Generate context-specific sample answers
+      const sampleAnswers = await generateContextualSampleAnswers(question);
+
       questionContent.innerHTML = `
         <div class="mb-4">
           <div class="flex items-center justify-between mb-2">
@@ -1489,25 +1551,19 @@ Respond with JSON:
         </div>
 
         <div class="bg-gray-50 rounded-lg p-4 mb-4">
-          <div class="text-sm text-gray-600 mb-2">AI-generated suggestions based on your context:</div>
+          <div class="text-sm text-gray-600 mb-2">AI-generated sample answers with specific metrics:</div>
           <div id="follow-up-samples" class="space-y-2">
-            <div class="text-sm text-gray-700 p-3 bg-white rounded border cursor-pointer hover:bg-blue-50 transition-colors"
-                 onclick="selectFollowUpSample(this)">
-              • Provide specific details relevant to your business context
-            </div>
-            <div class="text-sm text-gray-700 p-3 bg-white rounded border cursor-pointer hover:bg-blue-50 transition-colors"
-                 onclick="selectFollowUpSample(this)">
-              • Include quantitative information where possible
-            </div>
-            <div class="text-sm text-gray-700 p-3 bg-white rounded border cursor-pointer hover:bg-blue-50 transition-colors"
-                 onclick="selectFollowUpSample(this)">
-              • Describe current challenges or requirements
-            </div>
+            ${sampleAnswers.map((sample, index) => `
+              <div class="text-sm text-gray-700 p-3 bg-white rounded border cursor-pointer hover:bg-blue-50 transition-colors"
+                   onclick="selectFollowUpSample(this)">
+                • ${sample}
+              </div>
+            `).join('')}
           </div>
         </div>
 
         <textarea id="follow-up-answer-input"
-                  placeholder="Enter your detailed answer to complete this information gap..."
+                  placeholder="Enter specific, measurable details with exact numbers, system names, and quantifiable metrics..."
                   class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 min-h-32 mb-4"></textarea>
 
         <div class="flex gap-3">
