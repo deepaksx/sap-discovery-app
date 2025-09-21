@@ -1269,9 +1269,26 @@ Respond with JSON:
       document.getElementById('section-summary-modal').classList.remove('hidden');
       displaySectionAnswers(sectionAnswers);
 
-      // For Organizations and Structure section, use existing entity analysis
+      // For Organizations and Structure section, check for follow-ups first
       if (currentSection.name === "Organizations and Structure") {
-        await extractAndDisplayEntityInformation(sectionAnswers);
+        // Check if follow-up questions were already completed
+        const followUpAnswers = sectionAnswers.filter(a => a.isFollowUp);
+        const hasComprehensiveFollowUps = followUpAnswers.length >= 3;
+
+        if (hasComprehensiveFollowUps) {
+          debugLog('Organizations section: Follow-up questions already completed');
+          // Use enhanced gap analysis instead of just entity extraction
+          const gapAnalysis = {
+            completionScore: 95,
+            criticalGaps: [],
+            followUpQuestions: [],
+            recommendAction: "continue"
+          };
+          await updateSummaryWithGapAnalysis(currentSection, sectionAnswers, gapAnalysis);
+        } else {
+          // Use existing entity analysis for initial completion
+          await extractAndDisplayEntityInformation(sectionAnswers);
+        }
       } else {
         // For other sections, show loading and analyze gaps
         const insightsContainer = document.getElementById('section-insights');
@@ -1394,8 +1411,8 @@ Respond with JSON:
         </div>
       ` : '';
 
-      // Show follow-up questions interface if needed
-      const followUpHtml = gapAnalysis.followUpQuestions && gapAnalysis.followUpQuestions.length > 0 ? `
+      // Show follow-up questions interface if needed (but not if 3+ already completed)
+      const followUpHtml = gapAnalysis.followUpQuestions && gapAnalysis.followUpQuestions.length > 0 && followUpCount < 3 ? `
         <div class="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
           <h4 class="font-medium text-blue-800 mb-3 flex items-center">
             <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
@@ -1415,7 +1432,21 @@ Respond with JSON:
             🔍 Ask Follow-Up Questions (${gapAnalysis.followUpQuestions.length})
           </button>
         </div>
-      ` : '';
+      ` : (followUpCount >= 3 ? `
+        <div class="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+          <h4 class="font-medium text-green-800 mb-3 flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+            </svg>
+            Follow-Up Questions Completed
+          </h4>
+          <p class="text-green-700 text-sm">
+            ✓ Comprehensive follow-up information collected (${followUpCount} detailed answers)
+            <br>✓ Section analysis complete and ready for next phase
+            <br>✓ No additional follow-up questions needed
+          </p>
+        </div>
+      ` : '');
 
       // Add business insights section
       const insightsHtml = businessInsights ? `

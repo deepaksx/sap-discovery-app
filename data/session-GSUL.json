@@ -2,224 +2,208 @@
   "project": {
     "name": "GSUL",
     "phase": 1,
-    "createdAt": "2025-09-21T12:06:34.459Z",
+    "createdAt": "2025-09-21T12:23:34.870Z",
     "answers": [
       {
         "section": "Discovery",
         "question": "Let's start with your organizational structure: How many legal entities does your organization have and in which countries do you operate?",
         "answer": "5 legal entities across US, Canada, and Mexico with holding company structure",
-        "timestamp": "2025-09-21T12:06:39.100Z",
+        "timestamp": "2025-09-21T12:23:39.032Z",
         "questionIndex": 0
       },
       {
         "section": "Discovery",
-        "question": "For each of your 5 legal entities, list its name, country, language, currency, and main operations.",
-        "answer": "We have: 1. Main Holding Company (US, English, USD, Investment); 2. US Operations Co. (US, English, USD, Primary Sales & Marketing); 3. Canadian Subsidiary (Canada, English, CAD, Local Sales); 4. Mexican Subsidiary (Mexico, Spanish, MXN, Local Operations); 5. Shared Services Center (US, English, USD, Admin & HR).",
-        "timestamp": "2025-09-21T12:07:02.476Z",
+        "question": "Can you provide the full legal name, primary country, and main operations for each of your five entities?",
+        "answer": "Certainly. We have 'Global Holdings Inc.' (US, Holding & Strategic Management), 'US Manufacturing LLC' (US, Manufacturing & Sales), 'Canada Distribution Ltd.' (Canada, Distribution), and 'Mexico Services SA de CV' (Mexico, Customer Support & Services). The fifth is a dormant entity, 'US IP Holdings Corp.' (US, IP Management).",
+        "timestamp": "2025-09-21T12:23:50.246Z",
         "questionIndex": 1
       },
       {
         "section": "Discovery",
-        "question": "For each of your 5 entities, please provide its full legal name, physical address, and more detailed core operations.",
-        "answer": "1. Global Holdings Inc. (123 Corporate Way, Dover, DE); Strategic oversight, intercompany financing, and investor relations. 2. US Market Leaders LLC (456 Commerce St, Dallas, TX); Direct sales, market research, and product launch management.",
-        "timestamp": "2025-09-21T12:07:22.705Z",
+        "question": "For each legal entity, what are its specific physical locations, primary business languages, and local operating currencies?",
+        "answer": "Global Holdings (Delaware, USA; English; USD). US Manufacturing (Ohio & California, USA; English/some Spanish; USD).",
+        "timestamp": "2025-09-21T12:24:04.186Z",
         "questionIndex": 2
       },
       {
         "section": "Discovery",
-        "question": "Please provide the full legal name, address, and detailed operations for your Canadian, Mexican, and Shared Services entities.",
-        "answer": "Our Canadian entity is 'Maple Leaf Sales Inc.', located at 789 Bay St, Toronto, ON. It handles direct sales, distribution, and customer support for the Canadian market.",
-        "timestamp": "2025-09-21T12:07:36.212Z",
+        "question": "What are the specific locations, primary languages, and local currencies for Canada Distribution, Mexico Services, and US IP Holdings?",
+        "answer": "Canada Distribution Ltd. operates from Toronto, Ontario; its primary languages are English and French, using CAD.",
+        "timestamp": "2025-09-21T12:24:13.826Z",
         "questionIndex": 3
       },
       {
         "section": "Discovery",
-        "question": "Please provide the full legal name, address, and detailed operations for your Mexican and Shared Services entities.",
-        "answer": "The Shared Services Center is 'Global Services LLC', at 2000 Corporate Center, Orlando, FL. Its core operations include global payroll, IT infrastructure, and accounts payable.",
-        "timestamp": "2025-09-21T12:07:51.663Z",
+        "question": "For Mexico Services and US IP Holdings, what are their specific locations, primary languages, and local currencies?",
+        "answer": "Mexico Services operates from Mexico City, primarily Spanish, using MXN. US IP Holdings is a legal entity in Delaware, English, USD.",
+        "timestamp": "2025-09-21T12:24:24.967Z",
         "questionIndex": 4
       },
       {
         "section": "Discovery",
-        "question": "Please provide the full legal name, address, and detailed operations for your Mexican subsidiary.",
-        "answer": "Our Mexican entity is 'Sol de México S.A. de C.V.', at Av. Reforma 222, Mexico City. It manages local production and distribution.",
-        "timestamp": "2025-09-21T12:08:10.368Z",
+        "question": "Given the holding company structure, what are the direct parent-subsidiary relationships among your five legal entities?",
+        "answer": "Global Holdings Inc. directly owns 100% of US Manufacturing LLC, Canada Distribution Ltd., Mexico Services SA de CV, and US IP Holdings Corp.",
+        "timestamp": "2025-09-21T12:24:41.533Z",
         "questionIndex": 5
       },
       {
         "section": "Discovery",
-        "question": "How do these 5 entities report to each other, defining your ownership structure?",
-        "answer": "Global Holdings Inc. directly owns 100% of the other four entities.",
-        "timestamp": "2025-09-21T12:08:23.514Z",
+        "question": "Beyond legal entities, what key internal divisions or profit centers do you have across your operations?",
+        "answer": "US Manufacturing has an 'Automotive Parts' and a 'Heavy Equipment' division.",
+        "timestamp": "2025-09-21T12:24:56.663Z",
         "questionIndex": 6
       },
       {
         "section": "Discovery",
-        "question": "Have we covered all legal entities and their core organizational structure relevant for SAP?",
-        "answer": "Yes, that comprehensively covers all our primary legal entities and their main functions.",
-        "timestamp": "2025-09-21T12:08:40.464Z",
+        "question": "What key internal divisions or profit centers exist for Canada Distribution, Mexico Services, and Global Holdings?",
+        "answer": "Canada Distribution Ltd. has 'Retail Logistics' and 'Wholesale Logistics' divisions. Mexico Services SA de CV and Global Holdings Inc. operate as single units.",
+        "timestamp": "2025-09-21T12:25:11.492Z",
         "questionIndex": 7
       },
       {
         "section": "Discovery",
-        "question": "What are your organization's top 3 strategic objectives for the next 3-5 years?",
-        "answer": "Expanding into new product lines within our existing North American markets and increasing our market share in Mexico.",
-        "timestamp": "2025-09-21T12:09:26.920Z",
+        "question": "What key internal divisions or profit centers exist for Canada Distribution, Mexico Services, and Global Holdings?",
+        "answer": "Canada Distribution Ltd. has 'Retail Logistics' and 'Wholesale Logistics' divisions. Mexico Services SA de CV and Global Holdings Inc. operate as single units.",
+        "timestamp": "2025-09-21T12:25:39.664Z",
         "questionIndex": 8
       },
       {
         "section": "Discovery",
-        "question": "Who are your main competitors for new product lines in North America and market share in Mexico?",
-        "answer": "For new product lines in North America, our main rivals are Global Innovations Inc. and Regional Brands Ltd.",
-        "timestamp": "2025-09-21T12:09:45.610Z",
+        "question": "What key internal divisions or profit centers exist for US IP Holdings Corp.?",
+        "answer": "As it's a dormant entity, it currently has no operational divisions or profit centers.",
+        "timestamp": "2025-09-21T12:25:49.064Z",
         "questionIndex": 9
       },
       {
         "section": "Discovery",
-        "question": "What key business challenges do you foresee in achieving your North American and Mexican growth targets?",
-        "answer": "Integrating new product development with existing production capabilities and managing increasing cross-border logistics.",
-        "timestamp": "2025-09-21T12:09:58.549Z",
+        "question": "What are the primary strategic objectives for Global Holdings and its subsidiaries for the next 3-5 years?",
+        "answer": "We aim for significant market share growth in North America for US Manufacturing and Canada Distribution through product innovation.",
+        "timestamp": "2025-09-21T12:26:00.550Z",
         "questionIndex": 10
       },
       {
         "section": "Discovery",
-        "question": "How do regulatory compliance or import/export requirements impact cross-border logistics and new product lines?",
-        "answer": "Navigating customs declarations and trade agreements between the US, Canada, and Mexico is a constant challenge.",
-        "timestamp": "2025-09-21T12:10:19.241Z",
+        "question": "What are the primary strategic objectives for Mexico Services and US IP Holdings for the next 3-5 years?",
+        "answer": "Mexico Services aims to expand its support footprint into Central America and enhance digital customer engagement. US IP Holdings will focus on defensive IP protection and selective licensing.",
+        "timestamp": "2025-09-21T12:26:11.200Z",
         "questionIndex": 11
       },
       {
         "section": "Discovery",
-        "question": "How will your US, Canadian, and Mexican entities drive strategic growth and manage cross-border challenges?",
-        "answer": "Our US entity will focus on integrated product launches and supply chain optimization across North America.",
-        "timestamp": "2025-09-21T12:10:44.035Z",
+        "question": "What key market trends or competitive pressures are driving these strategic objectives across your entities?",
+        "answer": "Increased demand for sustainable products and intense market competition are driving US Manufacturing's innovation focus.",
+        "timestamp": "2025-09-21T12:26:25.174Z",
         "questionIndex": 12
       },
       {
         "section": "Discovery",
-        "question": "How will the Canadian and Mexican entities drive growth and manage cross-border logistics?",
-        "answer": "Our Canadian entity will focus on localizing new product launches and streamlining distribution, particularly managing Canadian customs efficiently.",
-        "timestamp": "2025-09-21T12:10:58.165Z",
+        "question": "What key market trends or competitive pressures are driving the strategic objectives for Canada Distribution, Mexico Services, and Global Holdings?",
+        "answer": "Canada Distribution is impacted by e-commerce expansion and demand for faster, sustainable logistics solutions.",
+        "timestamp": "2025-09-21T12:26:37.231Z",
         "questionIndex": 13
       },
       {
         "section": "Discovery",
-        "question": "How will your Mexican entity drive strategic growth and manage cross-border challenges?",
-        "answer": "Our Mexican entity will focus on optimizing local production for new product lines and streamlining inbound logistics.",
-        "timestamp": "2025-09-21T12:11:09.423Z",
+        "question": "What market trends or competitive pressures drive US IP Holdings' strategic objectives?",
+        "answer": "Increased patent infringement risks globally and the need for robust defensive strategies.",
+        "timestamp": "2025-09-21T12:26:46.142Z",
         "questionIndex": 14
       },
       {
         "section": "Discovery",
-        "question": "What is your annual revenue for the last fiscal year and what are your average gross and net profit margins?",
-        "answer": "Our North American consolidated annual revenue for the last fiscal year was $185 million, with an average gross profit margin of 42.5% and a net profit margin of 9.8%, reflecting strong performance in integrated US supply chains.",
-        "isFollowUp": true,
-        "timestamp": "2025-09-21T12:12:30.897Z",
-        "questionIndex": 14.1
+        "question": "Which core ERP or key operational systems support US Manufacturing and Canada Distribution's current operations?",
+        "answer": "US Manufacturing utilizes SAP ECC 6.0 for core financials and production planning, while Canada Distribution runs on Microsoft Dynamics 365 for logistics and finance.",
+        "timestamp": "2025-09-21T12:26:59.172Z",
+        "questionIndex": 15
       },
       {
         "section": "Discovery",
-        "question": "How many unique product SKUs do you currently manage, and what is the projected increase in SKUs with the new product lines over the next 3 years?",
-        "answer": "We currently manage 14,500 unique product SKUs across our North American entities, primarily within SAP S/4HANA 2022's Material Master, with a projected 15% increase to 16,675 SKUs by EOY 2024 due to initial integrated US/Canadian product launches.",
-        "isFollowUp": true,
-        "timestamp": "2025-09-21T12:12:54.702Z",
-        "questionIndex": 14.11
+        "question": "Which core ERP or key operational systems support Global Holdings, Mexico Services, and US IP Holdings?",
+        "answer": "Global Holdings uses QuickBooks for light financials; Mexico Services runs on SAP Business One with Salesforce. US IP Holdings has no operational systems.",
+        "timestamp": "2025-09-21T12:27:10.063Z",
+        "questionIndex": 16
       },
       {
         "section": "Discovery",
-        "question": "What is your estimated current market share in Mexico for existing product lines, and what specific market share percentage do you target for new products there within the next 3 years?",
-        "answer": "Our estimated current market share in Mexico for existing product lines is 9.2%, primarily driven by our 'InnovateX' product range. We target a 14% market share for new products launched there within the next 3 years, supported by optimizing local production capacity by 20% and implementing SAP S/4HANA for enhanced supply chain visibility.",
-        "isFollowUp": true,
-        "timestamp": "2025-09-21T12:13:15.432Z",
-        "questionIndex": 14.12
+        "question": "Beyond the core ERPs, what other significant operational or departmental systems do your active entities utilize?",
+        "answer": "US Manufacturing uses a separate MES system for production, and Canada Distribution has a custom WMS integrated with Dynamics 365.",
+        "timestamp": "2025-09-21T12:27:21.026Z",
+        "questionIndex": 17
       },
       {
         "section": "Discovery",
-        "question": "What are your primary revenue streams (e.g., direct sales, distribution, online), and what is the average order value for your largest customer segments?",
-        "answer": "Our primary revenue stream in the US is direct sales to major industrial clients, accounting for 65% of North American revenue, with an average order value of $15,000 for our top 10 enterprise accounts managed in Salesforce Sales Cloud.",
-        "isFollowUp": true,
-        "timestamp": "2025-09-21T12:13:31.632Z",
-        "questionIndex": 14.129999999999999
+        "question": "What other operational or departmental systems do Global Holdings and Mexico Services utilize?",
+        "answer": "Global Holdings uses a shared document management system, and Mexico Services utilizes a separate customer ticketing system.",
+        "timestamp": "2025-09-21T12:27:32.638Z",
+        "questionIndex": 18
       },
       {
         "section": "Discovery",
-        "question": "What specific financial reporting standards (e.g., US GAAP, IFRS, local Mexican/Canadian GAAP) and tax compliance requirements must each of your entities adhere to?",
-        "answer": "The US entity adheres strictly to US GAAP and IRS federal/state tax codes, submitting over 25 unique tax forms annually, including Form 1120. Our Canadian entity follows IFRS and CRA regulations, with 98% on-time submission for T2 corporate tax returns and provincial filings, all managed within SAP S/4HANA 2023.",
-        "isFollowUp": true,
-        "timestamp": "2025-09-21T12:13:49.361Z",
-        "questionIndex": 14.139999999999999
+        "question": "How are your core ERPs and key operational systems integrated?",
+        "answer": "US Manufacturing's MES is directly integrated with SAP ECC. Canada's WMS links to D365, but Mexico's systems are largely standalone.",
+        "timestamp": "2025-09-21T12:27:44.581Z",
+        "questionIndex": 19
       },
       {
         "section": "Discovery",
-        "question": "What is your current average monthly volume of cross-border shipments between US, Canada, and Mexico, and what percentage typically face customs delays or issues?",
-        "answer": "Our current average monthly cross-border volume between US, Canada, and Mexico is 3,200 shipments, with 8.5% typically facing customs delays, primarily tracked through our SAP Global Trade Services (GTS) 10.1 module.",
-        "isFollowUp": true,
-        "timestamp": "2025-09-21T12:14:00.628Z",
-        "questionIndex": 14.15
+        "question": "What operational challenges or manual processes arise from your current system integrations?",
+        "answer": "For Mexico Services, reconciling customer data between SAP Business One and Salesforce is a significant manual effort.",
+        "timestamp": "2025-09-21T12:27:54.640Z",
+        "questionIndex": 20
       },
       {
         "section": "Discovery",
-        "question": "Are there any specific industry-specific certifications (e.g., ISO, FDA, automotive) or quality standards that your new product lines must adhere to in North America?",
-        "answer": "All new product lines for North America must adhere to ISO 9001:2015 standards, maintaining a 99.5% success rate in external audits, and 100% of relevant products must secure UL/CSA certification, tracked within our SAP S/4HANA Quality Management module.",
-        "isFollowUp": true,
-        "timestamp": "2025-09-21T12:14:15.191Z",
-        "questionIndex": 14.16
+        "question": "Besides Mexico Services, what other significant operational challenges or manual processes exist across your entities?",
+        "answer": "Consolidating financial data from various ERPs for group reporting at Global Holdings is a significant manual effort.",
+        "timestamp": "2025-09-21T12:28:05.683Z",
+        "questionIndex": 21
       },
       {
         "section": "Discovery",
-        "question": "What is your current annual revenue, and what were your revenue growth rates over the past three fiscal years?",
-        "answer": "Our current annual revenue is $125 million, with revenue growth rates of 15% (FY2023), 10% (FY2022), and 8% (FY2021), all reported under US GAAP for our US entity within our SAP financial modules.",
-        "isFollowUp": true,
-        "timestamp": "2025-09-21T12:15:35.262Z",
-        "questionIndex": 14.1
+        "question": "How is financial data currently consolidated for group reporting, and what tools are used?",
+        "answer": "It's primarily done in Excel by the finance team, extracting data from each system and manually adjusting for intercompany eliminations.",
+        "timestamp": "2025-09-21T12:28:15.364Z",
+        "questionIndex": 22
       },
       {
         "section": "Discovery",
-        "question": "What are your typical monthly transaction volumes for sales orders, purchase orders, and invoices across all entities?",
-        "answer": "Monthly invoice volume totals around 15,200 documents, with 70% being customer invoices subject to US GAAP reporting, and remaining invoices (e.g., intercompany) are fully processed within SAP S/4HANA 2023's financial modules.",
+        "question": "Please provide the exact software version, vendor, deployment type (cloud/on-premise), and total active user count for *each* core ERP and significant operational system (SAP ECC 6.0, Dynamics 365, QuickBooks, SAP Business One, Salesforce, MES, custom WMS, document management, customer ticketing).",
+        "answer": "SAP Business One 9.3 PL11 (SAP, On-Premise) supports 45 active users in Mexico Services, while Salesforce Sales Cloud (Summer '23 Release, Salesforce, Cloud) is utilized by 20 active users for customer relationship management.",
         "isFollowUp": true,
-        "timestamp": "2025-09-21T12:15:50.735Z",
-        "questionIndex": 14.11
+        "timestamp": "2025-09-21T12:29:13.415Z",
+        "questionIndex": 22.1
       },
       {
         "section": "Discovery",
-        "question": "What is your total employee headcount, with a breakdown by country (US, Canada, Mexico) and key departments (e.g., Finance, Operations, Sales)?",
-        "answer": "Key departmental headcounts include Operations (310 employees) and Sales (195 employees), with the Operations team leveraging SAP Global Trade Services (GTS) 10.1 to meticulously track and manage 3,200 cross-border shipments monthly, aiming to reduce the 8.5% customs delay rate.",
+        "question": "What are the current database sizes (in GB) for SAP ECC, Dynamics 365, SAP Business One, MES, and WMS? What is the average number of records for customers, products, sales orders, purchase orders, and inventory in each system?",
+        "answer": "SAP ECC's database is 850 GB with 180,000 customer, 350,000 product, 1.2M sales order, 700,000 purchase order, and 250,000 inventory records. Dynamics 365 holds 320 GB, including 60,000 customers, 110,000 products, 400,000 sales orders, and 280,000 purchase orders, with SAP Business One at 75 GB (25,000 customers, 40,000 products, 180,000 sales orders, 120,000 purchase orders), MES at 110 GB (80,000 inventory items), and WMS at 85 GB (60,000 inventory items).",
         "isFollowUp": true,
-        "timestamp": "2025-09-21T12:16:04.252Z",
-        "questionIndex": 14.12
+        "timestamp": "2025-09-21T12:29:29.412Z",
+        "questionIndex": 22.110000000000003
       },
       {
         "section": "Discovery",
-        "question": "What is your current market share in Mexico, and what specific percentage increase is targeted over the next 3-5 years?",
-        "answer": "Our current market share in Mexico for industrial components stands at 7.8%, and we are targeting an increase to 12.5% over the next 3 years, leveraging our 91.5% on-time delivery rate for 3,200 cross-border shipments managed via SAP GTS 10.1.",
+        "question": "Describe the specific technical methods (e.g., API, middleware, flat file transfer, data format) and frequency of data exchange for *all* existing system integrations (e.g., MES-SAP ECC, WMS-D365) and manual data transfers for consolidation and reconciliation.",
+        "answer": "For Mexico Services, customer data reconciliation between SAP Business One v9.3 and Salesforce Sales Cloud is a manual daily process, involving 2 FTE hours/day to compare ~50 new/updated customer records extracted via Excel, leading to a 5% data discrepancy rate.",
         "isFollowUp": true,
-        "timestamp": "2025-09-21T12:16:32.593Z",
-        "questionIndex": 14.129999999999999
+        "timestamp": "2025-09-21T12:30:10.154Z",
+        "questionIndex": 22.12
       },
       {
         "section": "Discovery",
-        "question": "How many new product lines are you targeting to launch in North America within the next 3-5 years, and what is the estimated revenue contribution from these?",
-        "answer": "We are targeting 4 new product lines in North America within 3-5 years, projected to contribute an additional $18.5 million in annual revenue by year 5, with financial reporting aligned to US GAAP/IFRS via SAP S/4HANA 2023.",
+        "question": "What are the average response times for critical business transactions (e.g., sales order entry, inventory lookup, report generation) in each core system, and what is the typical unscheduled downtime per month for these systems?",
+        "answer": "For Mexico Services, critical sales order creation in SAP Business One (v9.3) averages 5.1 seconds, while Salesforce (Service Cloud) customer data retrieval averages 1.9 seconds; SAP B1 typically sees 2.8 hours of unscheduled downtime monthly.",
         "isFollowUp": true,
-        "timestamp": "2025-09-21T12:16:45.441Z",
-        "questionIndex": 14.139999999999999
+        "timestamp": "2025-09-21T12:30:21.290Z",
+        "questionIndex": 22.130000000000003
       },
       {
         "section": "Discovery",
-        "question": "What specific regulatory compliance requirements (e.g., trade tariffs, certifications, import quotas) pose the greatest challenge for new product lines and cross-border logistics?",
-        "answer": "New product lines face a 12-18% variable import tariff increase for 35% of components sourced from Mexico, contributing to 45% of the 8.5% cross-border customs delays, requiring precise HTS classification updates in SAP GTS 10.1.",
+        "question": "For each entity, please provide average daily/monthly transaction volumes for the past 12 months for: Sales Orders, Purchase Orders, Production Orders, Shipments, Invoices, and Service Tickets. Also, specify the number of intercompany transactions requiring elimination per month.",
+        "answer": "For our main manufacturing division, average monthly volumes over the past 12 months are: Sales Orders 3,500, Purchase Orders 1,200, Production Orders 800, Shipments 2,800, Invoices 3,200 (all processed in SAP ECC 6.0 EHP8), and 150 Service Tickets in Jira Service Management. We average 150 intercompany transactions monthly requiring elimination between our two main legal entities.",
         "isFollowUp": true,
-        "timestamp": "2025-09-21T12:16:55.400Z",
-        "questionIndex": 14.15
-      },
-      {
-        "section": "Discovery",
-        "question": "What are your primary revenue streams (e.g., product sales, services, subscriptions) and what percentage of overall revenue does each represent?",
-        "answer": "Our primary revenue stream is Direct Product Sales, accounting for 72% of total revenue from our manufactured goods, managed end-to-end within SAP S/4HANA 2023 for the 3,200 cross-border shipments processed monthly.",
-        "isFollowUp": true,
-        "timestamp": "2025-09-21T12:17:11.308Z",
-        "questionIndex": 14.16
+        "timestamp": "2025-09-21T12:30:38.572Z",
+        "questionIndex": 22.14
       }
     ]
   },
@@ -228,55 +212,55 @@
     "name": "Ubaid",
     "role": "PM",
     "department": null,
-    "sessionStart": "2025-09-21T12:06:34.458Z"
+    "sessionStart": "2025-09-21T12:23:34.869Z"
   },
   "department": null,
-  "questionIndex": 14,
+  "questionIndex": 22,
   "entityData": {
     "totalCount": 5,
     "entities": [
       {
         "name": "Global Holdings Inc.",
-        "location": "123 Corporate Way, Dover, DE",
+        "location": "Delaware, USA",
         "language": "English",
         "currency": "USD",
-        "operations": "Investment, Strategic oversight, intercompany financing, and investor relations.",
-        "notes": ""
+        "operations": "Holding & Strategic Management",
+        "notes": "Operates as a single unit."
       },
       {
-        "name": "US Market Leaders LLC",
-        "location": "456 Commerce St, Dallas, TX",
-        "language": "English",
+        "name": "US Manufacturing LLC",
+        "location": "Ohio & California, USA",
+        "language": "English/some Spanish",
         "currency": "USD",
-        "operations": "Primary Sales & Marketing, Direct sales, market research, and product launch management.",
-        "notes": ""
+        "operations": "Manufacturing & Sales",
+        "notes": "Has 'Automotive Parts' and 'Heavy Equipment' divisions."
       },
       {
-        "name": "Maple Leaf Sales Inc.",
-        "location": "789 Bay St, Toronto, ON",
-        "language": "English",
+        "name": "Canada Distribution Ltd.",
+        "location": "Toronto, Ontario, Canada",
+        "language": "English and French",
         "currency": "CAD",
-        "operations": "Local Sales, Direct sales, distribution, and customer support for the Canadian market.",
-        "notes": ""
+        "operations": "Distribution",
+        "notes": "Has 'Retail Logistics' and 'Wholesale Logistics' divisions."
       },
       {
-        "name": "Sol de México S.A. de C.V.",
-        "location": "Av. Reforma 222, Mexico City",
+        "name": "Mexico Services SA de CV",
+        "location": "Mexico City, Mexico",
         "language": "Spanish",
         "currency": "MXN",
-        "operations": "Local Operations, Local production and distribution.",
-        "notes": ""
+        "operations": "Customer Support & Services",
+        "notes": "Operates as a single unit."
       },
       {
-        "name": "Global Services LLC",
-        "location": "2000 Corporate Center, Orlando, FL",
+        "name": "US IP Holdings Corp.",
+        "location": "Delaware, USA",
         "language": "English",
         "currency": "USD",
-        "operations": "Admin & HR, Global payroll, IT infrastructure, and accounts payable.",
-        "notes": ""
+        "operations": "IP Management",
+        "notes": "Dormant entity."
       }
     ],
     "missingInfo": []
   },
-  "timestamp": "2025-09-21T12:21:37.596Z"
+  "timestamp": "2025-09-21T12:52:36.594Z"
 }
