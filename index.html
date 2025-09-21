@@ -86,47 +86,155 @@
     </header>
 
     <!-- Welcome -->
-    <div id="welcome-view" class="max-w-4xl mx-auto p-8">
+    <div id="welcome-view" class="max-w-6xl mx-auto p-8">
       <div class="bg-white p-8 rounded-xl shadow-md border border-gray-200">
-        <h2 class="text-3xl font-bold mb-2">Welcome</h2>
-        <p class="text-gray-600 mb-6">Start a new AI-powered discovery session.</p>
+        <h2 class="text-3xl font-bold mb-2">SAP Discovery System</h2>
+        <p class="text-gray-600 mb-6">Multi-phase AI-powered discovery with session management.</p>
 
+        <!-- Phase Selection -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+          <div id="phase-1-card" class="phase-card p-6 border-2 border-blue-500 bg-blue-50 rounded-lg cursor-pointer" onclick="selectPhase(1)">
+            <h3 class="font-bold text-lg text-blue-900">Phase 1: Organizational Overview</h3>
+            <p class="text-sm text-blue-700 mt-2">Basic client information and organizational structure</p>
+            <p class="text-xs text-blue-600 mt-2">👤 Main User (Project Lead)</p>
+            <p class="text-xs text-blue-600">📋 40 Questions across 6 sections</p>
+          </div>
+          
+          <div id="phase-2-card" class="phase-card p-6 border-2 border-gray-300 bg-gray-50 rounded-lg cursor-pointer" onclick="selectPhase(2)">
+            <h3 class="font-bold text-lg text-gray-700">Phase 2: Department Analysis</h3>
+            <p class="text-sm text-gray-600 mt-2">Department-wise process information</p>
+            <p class="text-xs text-gray-500 mt-2">👥 Department Heads</p>
+            <p class="text-xs text-gray-500">📋 50 Questions across 5 sections</p>
+          </div>
+          
+          <div id="phase-3-card" class="phase-card p-6 border-2 border-gray-300 bg-gray-50 rounded-lg cursor-pointer" onclick="selectPhase(3)">
+            <h3 class="font-bold text-lg text-gray-700">Phase 3: Process Deep Dive</h3>
+            <p class="text-sm text-gray-600 mt-2">Step-by-step process details</p>
+            <p class="text-xs text-gray-500 mt-2">👨‍💼 Business Users</p>
+            <p class="text-xs text-gray-500">📋 75 Questions across 5 sections</p>
+          </div>
+        </div>
+
+        <!-- Session Details -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <h3 class="font-semibold text-lg mb-2">1. Project Details</h3>
+            <h3 class="font-semibold text-lg mb-4">Session Details</h3>
             <div class="space-y-4">
-              <input id="project-name" type="text" placeholder="New Project Name (e.g., Acme Corp Q3)" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
-              <input id="company-name" type="text" placeholder="Company Name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Project/Company Name</label>
+                <input id="project-name" type="text" placeholder="Acme Corp SAP Discovery" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+              </div>
+              
+              <div id="user-details" class="space-y-4">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+                  <input id="user-name" type="text" placeholder="John Doe" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Your Role</label>
+                  <input id="user-role" type="text" placeholder="Project Manager" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                
+                <div id="department-field" class="hidden">
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Department/Entity</label>
+                  <input id="department-name" type="text" placeholder="Finance Department" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+              </div>
             </div>
           </div>
+          
           <div>
-            <h3 class="font-semibold text-lg mb-2">2. AI Configuration</h3>
+            <h3 class="font-semibold text-lg mb-4">Session Management</h3>
             <div class="space-y-4">
               <div id="ai-provider-status" class="p-3 bg-gray-100 rounded-lg">
                 <p class="text-sm font-medium text-gray-700">AI Provider: <span id="current-provider" class="font-bold text-red-600">Loading...</span></p>
                 <p class="text-xs text-gray-500">AI will generate contextual questions based on your answers.</p>
               </div>
+              
+              <div class="p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                <p class="text-sm font-medium text-yellow-800">📁 Auto-Save Feature</p>
+                <p class="text-xs text-yellow-700">Your progress is automatically saved. You can quit and resume anytime.</p>
+              </div>
+              
+              <button id="load-session" class="btn-secondary w-full">📂 Load Existing Session</button>
             </div>
           </div>
         </div>
 
         <div class="mt-6">
-          <button id="start-new-project" class="btn-primary w-full text-lg">Start AI-Powered Discovery</button>
+          <button id="start-new-project" class="btn-primary w-full text-lg">Start Discovery Session</button>
         </div>
       </div>
     </div>
 
     <!-- Interview View -->
     <div id="interview-view" class="hidden">
-      <div class="max-w-4xl mx-auto p-8">
-        <div class="bg-white p-8 rounded-xl shadow-md border border-gray-200">
-          <div class="flex justify-between items-center mb-6">
-            <div>
-              <h2 class="text-2xl font-bold">AI-Powered Discovery Interview</h2>
-              <p id="project-info" class="text-gray-600"></p>
+      <div class="max-w-7xl mx-auto p-8">
+        <div class="flex gap-8">
+          <!-- Left Sidebar - Section Progress -->
+          <div class="w-80 bg-white p-6 rounded-xl shadow-md border border-gray-200 h-fit sidebar">
+            <h3 class="text-lg font-bold mb-4 text-gray-900">Phase 1: Organizational Overview</h3>
+            <div class="space-y-3">
+              <div id="section-1" class="section-item p-3 rounded-lg border-l-4 border-blue-500 bg-blue-50">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium text-gray-900">1. Organizations and Structure</span>
+                  <span class="section-status text-blue-600">●</span>
+                </div>
+                <div class="text-sm text-gray-600 mt-1">Questions 1-8</div>
+              </div>
+              
+              <div id="section-2" class="section-item p-3 rounded-lg border-l-4 border-gray-300 bg-gray-50">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium text-gray-500">2. Business Context & Strategic Drivers</span>
+                  <span class="section-status text-gray-400">○</span>
+                </div>
+                <div class="text-sm text-gray-400 mt-1">Questions 9-15</div>
+              </div>
+              
+              <div id="section-3" class="section-item p-3 rounded-lg border-l-4 border-gray-300 bg-gray-50">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium text-gray-500">3. Current Systems & Operations</span>
+                  <span class="section-status text-gray-400">○</span>
+                </div>
+                <div class="text-sm text-gray-400 mt-1">Questions 16-23</div>
+              </div>
+              
+              <div id="section-4" class="section-item p-3 rounded-lg border-l-4 border-gray-300 bg-gray-50">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium text-gray-500">4. Pain Points & Challenges</span>
+                  <span class="section-status text-gray-400">○</span>
+                </div>
+                <div class="text-sm text-gray-400 mt-1">Questions 24-29</div>
+              </div>
+              
+              <div id="section-5" class="section-item p-3 rounded-lg border-l-4 border-gray-300 bg-gray-50">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium text-gray-500">5. Future Vision & Requirements</span>
+                  <span class="section-status text-gray-400">○</span>
+                </div>
+                <div class="text-sm text-gray-400 mt-1">Questions 30-35</div>
+              </div>
+              
+              <div id="section-6" class="section-item p-3 rounded-lg border-l-4 border-gray-300 bg-gray-50">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium text-gray-500">6. Organization Readiness</span>
+                  <span class="section-status text-gray-400">○</span>
+                </div>
+                <div class="text-sm text-gray-400 mt-1">Questions 36-40</div>
+              </div>
             </div>
-            <button id="back-to-welcome" class="btn-secondary">← Back to Welcome</button>
           </div>
+
+          <!-- Main Content Area -->
+          <div class="flex-1 bg-white p-8 rounded-xl shadow-md border border-gray-200">
+            <div class="flex justify-between items-center mb-6">
+              <div>
+                <h2 class="text-2xl font-bold">AI-Powered Discovery Interview</h2>
+                <p id="project-info" class="text-gray-600"></p>
+              </div>
+              <button id="back-to-welcome" class="btn-secondary">← Back to Welcome</button>
+            </div>
           
           <div class="mb-6">
             <div class="w-full bg-gray-200 rounded-full h-2">
@@ -166,6 +274,7 @@
               <button id="skip-question" class="btn-secondary">Skip Question</button>
             </div>
           </div>
+          </div>
         </div>
       </div>
     </div>
@@ -179,9 +288,80 @@
       <div id="debug-log"></div>
     </div>
 
+    <!-- Auto Mode Toggle Button -->
+    <div id="auto-mode-toggle" class="fixed top-1/2 right-4 transform -translate-y-1/2 hidden">
+      <button id="auto-mode-btn" class="w-16 h-16 rounded-full bg-red-500 hover:bg-red-600 text-white font-bold shadow-lg transition-all duration-300 flex items-center justify-center">
+        <div class="text-center">
+          <div class="text-xs">AUTO</div>
+          <div class="text-xs">OFF</div>
+        </div>
+      </button>
+    </div>
+
     <!-- Status -->
     <div id="status" class="fixed bottom-4 right-4 p-4 bg-blue-600 text-white rounded-lg hidden">
       Status updates will appear here
+    </div>
+
+    <!-- Section Summary Modal -->
+    <div id="section-summary-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+      <div class="bg-white rounded-xl shadow-2xl max-w-6xl w-full mx-4 max-h-[85vh] overflow-hidden">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-6 text-white">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-2xl font-bold">Section Summary</h2>
+              <p id="section-summary-title" class="text-blue-100 mt-1">Organizations and Structure - Complete</p>
+            </div>
+            <div class="bg-white bg-opacity-20 px-4 py-2 rounded-lg">
+              <span class="text-sm font-medium">✓ Section Completed</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="p-6 overflow-y-auto max-h-[calc(85vh-200px)]">
+          <!-- Summary Table -->
+          <div class="mb-8">
+            <h3 class="text-xl font-semibold mb-4 text-gray-800 border-b border-gray-200 pb-2">
+              📊 Summary of Information Collected
+            </h3>
+            <div id="section-insights" class="bg-gray-50 rounded-lg p-6">
+              <div class="flex items-center justify-center p-8">
+                <div class="spinner mr-3"></div>
+                <span class="text-gray-600">Analyzing your responses and preparing summary...</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Detailed Responses -->
+          <div class="mb-6">
+            <h3 class="text-xl font-semibold mb-4 text-gray-800 border-b border-gray-200 pb-2">
+              💬 Your Complete Responses
+            </h3>
+            <div class="bg-white border border-gray-200 rounded-lg overflow-hidden">
+              <div id="section-answers-table" class="overflow-x-auto">
+                <!-- Table will be populated here -->
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="bg-gray-50 p-6 border-t border-gray-200 flex justify-between items-center">
+          <div class="text-sm text-gray-600">
+            <span class="font-medium">Next:</span> We'll move to the next section of your discovery interview
+          </div>
+          <div class="space-x-3">
+            <button id="reattempt-section" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+              🔄 Redo This Section
+            </button>
+            <button id="continue-to-next" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+              Continue to Next Section →
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Settings Modal -->
@@ -208,6 +388,817 @@
     let currentQuestionIndex = 0;
     let apiConfig = null;
     let debugMode = false;
+    
+    // Discovery Phases
+    const PHASES = {
+      1: { 
+        name: "Phase 1: Organizational Overview", 
+        description: "Basic client information and organizational structure",
+        userType: "Main User (Project Lead)",
+        sections: {
+          1: { name: "Organizations and Structure", start: 0, end: 7, questions: 8 },
+          2: { name: "Business Context & Strategic Drivers", start: 8, end: 14, questions: 7 },
+          3: { name: "Current Systems & Operations", start: 15, end: 22, questions: 8 },
+          4: { name: "Pain Points & Challenges", start: 23, end: 28, questions: 6 },
+          5: { name: "Future Vision & Requirements", start: 29, end: 34, questions: 6 },
+          6: { name: "Organization Readiness", start: 35, end: 39, questions: 5 }
+        }
+      },
+      2: { 
+        name: "Phase 2: Entity/Department Analysis", 
+        description: "Department-wise process information",
+        userType: "Department Heads",
+        sections: {
+          1: { name: "Department Overview", start: 0, end: 9, questions: 10 },
+          2: { name: "Current Processes", start: 10, end: 19, questions: 10 },
+          3: { name: "System Integration", start: 20, end: 29, questions: 10 },
+          4: { name: "Pain Points & Challenges", start: 30, end: 39, questions: 10 },
+          5: { name: "Future Requirements", start: 40, end: 49, questions: 10 }
+        }
+      },
+      3: { 
+        name: "Phase 3: Process Deep Dive", 
+        description: "Step-by-step process details",
+        userType: "Business Users",
+        sections: {
+          1: { name: "Process Mapping", start: 0, end: 14, questions: 15 },
+          2: { name: "System Interactions", start: 15, end: 29, questions: 15 },
+          3: { name: "Data Flow", start: 30, end: 44, questions: 15 },
+          4: { name: "Bottlenecks & Issues", start: 45, end: 59, questions: 15 },
+          5: { name: "Improvement Opportunities", start: 60, end: 74, questions: 15 }
+        }
+      }
+    };
+    
+    // Current session state
+    let currentPhase = 1;
+    let currentUser = null;
+    let currentDepartment = null;
+    
+    // Auto mode state
+    let autoMode = false;
+    let autoModeInterval = null;
+    
+    // Entity tracking for systematic data collection
+    let discoveredEntities = {
+      totalCount: null,
+      entities: []
+    };
+    
+    // Get current section based on question index and phase
+    function getCurrentSection() {
+      return getCurrentSectionForIndex(currentQuestionIndex);
+    }
+    
+    function getCurrentSectionForIndex(questionIndex) {
+      const phase = PHASES[currentPhase];
+      for (let sectionNum in phase.sections) {
+        const section = phase.sections[sectionNum];
+        if (questionIndex >= section.start && questionIndex <= section.end) {
+          return { number: parseInt(sectionNum), phase: currentPhase, ...section };
+        }
+      }
+      return { number: 1, phase: currentPhase, ...phase.sections[1] }; // Default to first section
+    }
+    
+    // Save session data to file
+    async function saveSession() {
+      const sessionData = {
+        project: currentProject,
+        phase: currentPhase,
+        user: currentUser,
+        department: currentDepartment,
+        questionIndex: currentQuestionIndex,
+        entityData: discoveredEntities,
+        timestamp: new Date().toISOString()
+      };
+      
+      try {
+        await window.electronAPI.saveFile(`session-${currentProject.name.replace(/[^a-zA-Z0-9]/g, '_')}.json`, JSON.stringify(sessionData, null, 2));
+        debugLog('Session saved', sessionData);
+      } catch (error) {
+        console.error('Failed to save session:', error);
+      }
+    }
+    
+    // Load session data from file
+    async function loadSession(projectName) {
+      try {
+        const response = await window.electronAPI.readFile(`session-${projectName.replace(/[^a-zA-Z0-9]/g, '_')}.json`);
+        if (response.success && response.content) {
+          const data = JSON.parse(response.content);
+          currentProject = data.project;
+          currentPhase = data.phase;
+          currentUser = data.user;
+          currentDepartment = data.department;
+          
+          // Restore entity data if available
+          if (data.entityData) {
+            discoveredEntities = data.entityData;
+          }
+          
+          // Set question index to next unanswered question
+          if (currentProject.answers && currentProject.answers.length > 0) {
+            // Find the highest question index that was answered and add 1
+            const maxAnsweredIndex = Math.max(...currentProject.answers.map(a => a.questionIndex || 0));
+            currentQuestionIndex = maxAnsweredIndex + 1;
+          } else {
+            currentQuestionIndex = 0;
+          }
+          
+          debugLog('Session loaded', { 
+            ...data, 
+            nextQuestionIndex: currentQuestionIndex,
+            answersCount: currentProject.answers?.length || 0
+          });
+          return true;
+        }
+      } catch (error) {
+        debugLog('No existing session found or error loading:', error);
+      }
+      return false;
+    }
+    
+    // Phase selection
+    function selectPhase(phaseNumber) {
+      currentPhase = phaseNumber;
+      
+      // Update phase cards visual state
+      for (let i = 1; i <= 3; i++) {
+        const card = document.getElementById(`phase-${i}-card`);
+        if (i === phaseNumber) {
+          card.className = 'phase-card p-6 border-2 border-blue-500 bg-blue-50 rounded-lg cursor-pointer';
+          card.querySelector('h3').className = 'font-bold text-lg text-blue-900';
+          card.querySelectorAll('p')[0].className = 'text-sm text-blue-700 mt-2';
+          card.querySelectorAll('p')[1].className = 'text-xs text-blue-600 mt-2';
+          card.querySelectorAll('p')[2].className = 'text-xs text-blue-600';
+        } else {
+          card.className = 'phase-card p-6 border-2 border-gray-300 bg-gray-50 rounded-lg cursor-pointer';
+          card.querySelector('h3').className = 'font-bold text-lg text-gray-700';
+          card.querySelectorAll('p')[0].className = 'text-sm text-gray-600 mt-2';
+          card.querySelectorAll('p')[1].className = 'text-xs text-gray-500 mt-2';
+          card.querySelectorAll('p')[2].className = 'text-xs text-gray-500';
+        }
+      }
+      
+      // Show/hide department field for phases 2 and 3
+      const departmentField = document.getElementById('department-field');
+      if (phaseNumber >= 2) {
+        departmentField.classList.remove('hidden');
+      } else {
+        departmentField.classList.add('hidden');
+      }
+      
+      // Update placeholder text based on phase
+      const userRole = document.getElementById('user-role');
+      if (phaseNumber === 1) {
+        userRole.placeholder = 'Project Manager / Business Analyst';
+      } else if (phaseNumber === 2) {
+        userRole.placeholder = 'Department Head / Manager';
+      } else {
+        userRole.placeholder = 'Business User / Process Owner';
+      }
+      
+      debugLog('Phase selected:', { phase: phaseNumber, phaseName: PHASES[phaseNumber].name });
+    }
+    
+    // Auto-save functionality
+    async function autoSave() {
+      if (currentProject && currentProject.answers && currentProject.answers.length > 0) {
+        await saveSession();
+        
+        // Save transcript
+        const transcript = {
+          project: currentProject.name,
+          phase: currentPhase,
+          user: currentUser,
+          department: currentDepartment,
+          timestamp: new Date().toISOString(),
+          answers: currentProject.answers
+        };
+        
+        const fileName = `transcript-${currentProject.name.replace(/[^a-zA-Z0-9]/g, '_')}-Phase${currentPhase}${currentUser ? '-' + currentUser.name.replace(/[^a-zA-Z0-9]/g, '_') : ''}.json`;
+        
+        try {
+          await window.electronAPI.saveFile(fileName, JSON.stringify(transcript, null, 2));
+          debugLog('Transcript saved', { fileName, answerCount: transcript.answers.length });
+        } catch (error) {
+          console.error('Failed to save transcript:', error);
+        }
+      }
+    }
+    
+    // Auto mode functionality
+    function toggleAutoMode() {
+      autoMode = !autoMode;
+      const autoBtn = document.getElementById('auto-mode-btn');
+      
+      if (autoMode) {
+        // Enable auto mode
+        autoBtn.className = 'w-16 h-16 rounded-full bg-green-500 hover:bg-green-600 text-white font-bold shadow-lg transition-all duration-300 flex items-center justify-center animate-pulse';
+        autoBtn.innerHTML = '<div class="text-center"><div class="text-xs">AUTO</div><div class="text-xs">ON</div></div>';
+        showStatus('Auto mode enabled - system will auto-answer questions', 'green');
+        
+        // Start auto answering if we're in an interview
+        if (!document.getElementById('interview-view').classList.contains('hidden')) {
+          startAutoAnswering();
+        }
+      } else {
+        // Disable auto mode
+        autoBtn.className = 'w-16 h-16 rounded-full bg-red-500 hover:bg-red-600 text-white font-bold shadow-lg transition-all duration-300 flex items-center justify-center';
+        autoBtn.innerHTML = '<div class="text-center"><div class="text-xs">AUTO</div><div class="text-xs">OFF</div></div>';
+        showStatus('Auto mode disabled', 'yellow');
+        
+        // Stop auto answering
+        if (autoModeInterval) {
+          clearInterval(autoModeInterval);
+          autoModeInterval = null;
+        }
+      }
+      
+      debugLog('Auto mode toggled', { autoMode });
+    }
+    
+    function startAutoAnswering() {
+      if (!autoMode) return;
+      
+      // Wait for current processing to complete, then auto-answer
+      const checkAndAnswer = () => {
+        const processingOverlay = document.getElementById('processing-overlay');
+        
+        if (processingOverlay.classList.contains('hidden')) {
+          // Processing complete, safe to auto-answer
+          autoAnswerCurrentQuestion();
+        } else {
+          // Still processing, check again in 500ms
+          setTimeout(checkAndAnswer, 500);
+        }
+      };
+      
+      setTimeout(checkAndAnswer, 1000);
+    }
+    
+    // Entity data extraction and validation
+    async function extractEntityInformation() {
+      const organizationalAnswers = currentProject.answers?.filter(answer => 
+        answer.questionIndex >= 0 && answer.questionIndex <= 7 // Organizations and Structure section
+      ) || [];
+      
+      if (organizationalAnswers.length === 0) return;
+      
+      const context = organizationalAnswers.map((a, i) => 
+        `Q${i+1}: ${a.question}\nA${i+1}: ${a.answer}`
+      ).join('\n\n');
+      
+      const prompt = `Extract entity information from these organizational discovery responses. Focus on identifying specific legal entities with their details.
+
+RESPONSES:
+${context}
+
+Extract and structure the following information for each legal entity mentioned:
+- Legal entity name (exact name)
+- Location/Country
+- Language(s) used
+- Currency
+- Main operations/business activities
+
+If total number of entities is mentioned, note that too.
+
+Respond with JSON:
+{
+  "totalEntityCount": "number or null if not specified",
+  "entities": [
+    {
+      "name": "Exact legal entity name",
+      "location": "Country/City/Address",
+      "language": "Primary language(s)",
+      "currency": "Local currency code",
+      "operations": "Main business activities",
+      "notes": "Any additional relevant details"
+    }
+  ],
+  "missingInformation": [
+    "List what critical information is still needed"
+  ]
+}`;
+
+      try {
+        const response = await callAI(prompt, true);
+        if (response) {
+          discoveredEntities = {
+            totalCount: response.totalEntityCount,
+            entities: response.entities || [],
+            missingInfo: response.missingInformation || []
+          };
+          
+          debugLog('Entity information extracted', discoveredEntities);
+          return discoveredEntities;
+        }
+      } catch (error) {
+        debugLog('Error extracting entity information:', error);
+      }
+      
+      return null;
+    }
+    
+    async function extractAndDisplayEntityInformation(answers) {
+      const insightsContainer = document.getElementById('section-insights');
+      
+      // Extract entity information
+      const entityData = await extractEntityInformation();
+      
+      if (entityData && entityData.entities.length > 0) {
+        // Calculate completion stats
+        const totalEntities = entityData.entities.length;
+        const completeEntities = entityData.entities.filter(e => 
+          e.name && e.location && e.currency && e.language && e.operations
+        ).length;
+        
+        const entitiesTableHtml = `
+          <div class="bg-white rounded-lg border border-gray-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 px-6 py-4 border-b border-gray-200">
+              <div class="flex items-center justify-between">
+                <h3 class="text-lg font-semibold text-gray-900">Entity Information Summary</h3>
+                <div class="text-sm text-gray-600">
+                  ${completeEntities}/${totalEntities} entities complete
+                </div>
+              </div>
+            </div>
+            
+            <div class="overflow-x-auto">
+              <table class="w-full">
+                <thead class="bg-gray-50 border-b border-gray-200">
+                  <tr>
+                    <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Entity</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Legal Name</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Location</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Language</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Currency</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Main Operations</th>
+                    <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                  ${entityData.entities.map((entity, index) => {
+                    const isComplete = entity.name && entity.location && entity.currency && entity.language && entity.operations;
+                    return `
+                      <tr class="hover:bg-gray-50 transition-colors duration-150">
+                        <td class="px-4 py-4 whitespace-nowrap">
+                          <div class="w-8 h-8 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-sm font-medium">
+                            ${index + 1}
+                          </div>
+                        </td>
+                        <td class="px-4 py-4">
+                          <div class="text-sm font-medium text-gray-900">
+                            ${entity.name || '<span class="text-red-500 italic">Name needed</span>'}
+                          </div>
+                        </td>
+                        <td class="px-4 py-4">
+                          <div class="text-sm text-gray-700">
+                            ${entity.location || '<span class="text-gray-400 italic">Not specified</span>'}
+                          </div>
+                        </td>
+                        <td class="px-4 py-4">
+                          <div class="text-sm text-gray-700">
+                            ${entity.language || '<span class="text-gray-400 italic">Not specified</span>'}
+                          </div>
+                        </td>
+                        <td class="px-4 py-4">
+                          <div class="text-sm text-gray-700">
+                            ${entity.currency || '<span class="text-gray-400 italic">Not specified</span>'}
+                          </div>
+                        </td>
+                        <td class="px-4 py-4">
+                          <div class="text-sm text-gray-700">
+                            ${entity.operations || '<span class="text-gray-400 italic">Not specified</span>'}
+                          </div>
+                        </td>
+                        <td class="px-4 py-4 whitespace-nowrap">
+                          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                            isComplete 
+                              ? 'bg-green-100 text-green-800' 
+                              : 'bg-yellow-100 text-yellow-800'
+                          }">
+                            ${isComplete ? '✓ Complete' : '⚠ Incomplete'}
+                          </span>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        
+        const summaryStats = `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <div class="text-2xl font-bold text-blue-700">${totalEntities}</div>
+              <div class="text-sm text-blue-600">Total Legal Entities</div>
+            </div>
+            <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+              <div class="text-2xl font-bold text-green-700">${completeEntities}</div>
+              <div class="text-sm text-green-600">Complete Records</div>
+            </div>
+            <div class="bg-${completeEntities === totalEntities ? 'green' : 'yellow'}-50 border border-${completeEntities === totalEntities ? 'green' : 'yellow'}-200 rounded-lg p-4">
+              <div class="text-2xl font-bold text-${completeEntities === totalEntities ? 'green' : 'yellow'}-700">
+                ${Math.round((completeEntities / totalEntities) * 100)}%
+              </div>
+              <div class="text-sm text-${completeEntities === totalEntities ? 'green' : 'yellow'}-600">Completion Rate</div>
+            </div>
+          </div>
+        `;
+        
+        const missingInfoHtml = entityData.missingInfo && entityData.missingInfo.length > 0 ? `
+          <div class="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+            <h4 class="font-medium text-amber-800 mb-3 flex items-center">
+              <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+              </svg>
+              Missing Information Required
+            </h4>
+            <ul class="text-sm text-amber-700 space-y-1">
+              ${entityData.missingInfo.map(info => `<li class="flex items-start"><span class="mr-2">•</span><span>${info}</span></li>`).join('')}
+            </ul>
+          </div>
+        ` : '';
+        
+        const recommendationHtml = completeEntities === totalEntities ? `
+          <div class="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+            <p class="text-green-700 font-medium flex items-center">
+              <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+              </svg>
+              Excellent! All entity information is complete
+            </p>
+            <p class="text-sm text-green-600 mt-2">
+              Your organizational data is comprehensive and ready for the next phase of discovery. This complete foundation will enable effective department-wise analysis in Phase 2.
+            </p>
+          </div>
+        ` : `
+          <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+            <p class="text-blue-700 font-medium flex items-center">
+              <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              Recommendation
+            </p>
+            <p class="text-sm text-blue-600 mt-2">
+              Consider re-attempting this section to gather complete entity details. Having comprehensive organizational information ensures a more effective discovery process and better analysis in subsequent phases.
+            </p>
+          </div>
+        `;
+        
+        insightsContainer.innerHTML = summaryStats + entitiesTableHtml + missingInfoHtml + recommendationHtml;
+      } else {
+        insightsContainer.innerHTML = `
+          <div class="p-6 bg-orange-50 border border-orange-200 rounded-lg text-center">
+            <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-orange-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+            <h3 class="text-lg font-medium text-orange-800 mb-2">Entity Information Needed</h3>
+            <p class="text-orange-700 mb-4">
+              We need comprehensive details about your legal entities to create an effective discovery foundation.
+            </p>
+            <div class="bg-white rounded-lg p-4 border border-orange-200">
+              <h4 class="font-medium text-orange-800 mb-2">Required Information per Entity:</h4>
+              <ul class="text-sm text-orange-700 space-y-1 text-left">
+                <li>• <strong>Legal Name:</strong> Official company name</li>
+                <li>• <strong>Location:</strong> Country and primary address</li>
+                <li>• <strong>Language:</strong> Primary business language</li>
+                <li>• <strong>Currency:</strong> Local operating currency</li>
+                <li>• <strong>Operations:</strong> Main business activities</li>
+              </ul>
+            </div>
+            <p class="text-sm text-orange-600 mt-4">
+              <strong>Recommendation:</strong> Re-attempt this section to gather all required entity information for effective Phase 2 analysis.
+            </p>
+          </div>
+        `;
+      }
+    }
+    
+    function autoAnswerCurrentQuestion() {
+      if (!autoMode) return;
+      
+      // Check if we're in interview mode and not processing
+      const interviewView = document.getElementById('interview-view');
+      const processingOverlay = document.getElementById('processing-overlay');
+      
+      if (interviewView.classList.contains('hidden') || !processingOverlay.classList.contains('hidden')) {
+        return;
+      }
+      
+      // Get first sample answer and fill it in
+      const sampleList = document.getElementById('sample-list');
+      const firstSample = sampleList.querySelector('div');
+      
+      if (firstSample) {
+        const sampleText = firstSample.textContent.replace('• ', '');
+        document.getElementById('answer-input').value = sampleText;
+        
+        showStatus('Auto mode: Selected first sample answer', 'blue');
+        debugLog('Auto answer selected', { answer: sampleText.substring(0, 50) + '...' });
+        
+        // Submit the answer after a short delay
+        setTimeout(async () => {
+          if (autoMode) {
+            await saveAnswer();
+          }
+        }, 1500);
+      }
+    }
+    
+    // Section summary functionality
+    function isCompletingSection() {
+      const currentSection = getCurrentSection();
+      const currentPhaseData = PHASES[currentPhase];
+      
+      // Check if this is the last question in the current section
+      const isCompleting = currentQuestionIndex === currentSection.end;
+      debugLog('isCompletingSection check', {
+        currentQuestionIndex,
+        sectionName: currentSection.name,
+        sectionStart: currentSection.start,
+        sectionEnd: currentSection.end,
+        isCompleting
+      });
+      
+      return isCompleting;
+    }
+    
+    async function showSectionSummary() {
+      debugLog('showSectionSummary called');
+      const currentSection = getCurrentSection();
+      const currentPhaseData = PHASES[currentPhase];
+      
+      debugLog('showSectionSummary details', {
+        sectionName: currentSection.name,
+        sectionNumber: currentSection.number,
+        currentQuestionIndex
+      });
+      
+      // Get answers for this section
+      const sectionAnswers = getSectionAnswers(currentSection);
+      debugLog('Section answers retrieved', { answerCount: sectionAnswers.length });
+      
+      // Update modal title
+      document.getElementById('section-summary-title').textContent = 
+        `${currentSection.name} - Section ${currentSection.number} Summary`;
+      
+      // Display answers
+      displaySectionAnswers(sectionAnswers);
+      
+      // Show modal
+      debugLog('About to show section summary modal');
+      document.getElementById('section-summary-modal').classList.remove('hidden');
+      debugLog('Section summary modal should now be visible');
+      
+      // For Organizations and Structure section, extract and display entity information
+      if (currentSection.name === "Organizations and Structure") {
+        await extractAndDisplayEntityInformation(sectionAnswers);
+      } else {
+        // Generate AI insights for other sections
+        await generateSectionInsights(currentSection, sectionAnswers);
+      }
+    }
+    
+    function getSectionAnswers(section) {
+      if (!currentProject.answers) return [];
+      
+      return currentProject.answers.filter(answer => 
+        answer.questionIndex >= section.start && answer.questionIndex <= section.end
+      );
+    }
+    
+    function displaySectionAnswers(answers) {
+      const answersList = document.getElementById('section-answers-table');
+      
+      if (!answers || answers.length === 0) {
+        answersList.innerHTML = `
+          <div class="text-center py-8 text-gray-500">
+            <p>No responses recorded for this section yet.</p>
+          </div>
+        `;
+        return;
+      }
+      
+      // Create professional table format
+      answersList.innerHTML = `
+        <div class="bg-white rounded-lg border border-gray-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full">
+              <thead class="bg-gray-50 border-b border-gray-200">
+                <tr>
+                  <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider w-12">#</th>
+                  <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Question</th>
+                  <th class="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Your Response</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                ${answers.map((answer, index) => `
+                  <tr class="hover:bg-gray-50 transition-colors duration-150">
+                    <td class="px-4 py-4 whitespace-nowrap">
+                      <div class="w-6 h-6 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center text-xs font-medium">
+                        ${index + 1}
+                      </div>
+                    </td>
+                    <td class="px-4 py-4">
+                      <div class="text-sm font-medium text-gray-900 leading-relaxed">
+                        ${answer.question}
+                      </div>
+                    </td>
+                    <td class="px-4 py-4">
+                      <div class="text-sm text-gray-700 leading-relaxed">
+                        ${answer.answer}
+                      </div>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        
+        <div class="mt-4 flex items-center justify-between text-sm text-gray-500">
+          <span>${answers.length} response${answers.length !== 1 ? 's' : ''} recorded</span>
+          <span>All information captured successfully ✓</span>
+        </div>
+      `;
+    }
+    
+    async function generateSectionInsights(section, answers) {
+      try {
+        const insightsContainer = document.getElementById('section-insights');
+        
+        // Prepare context for AI
+        const context = answers.map((a, i) => 
+          `Q${i+1}: ${a.question}\nA${i+1}: ${a.answer}`
+        ).join('\n\n');
+        
+        const prompt = `You are a business analyst summarizing what you've learned about a client's business from their interview responses. Focus ONLY on understanding their business - do NOT mention SAP, implementation, or technical solutions.
+
+SECTION: ${section.name}
+CLIENT RESPONSES:
+${context}
+
+Based on their answers, summarize what you understand about their business in plain business language. Focus on:
+- What kind of business they are and how they operate
+- Their current situation and business context
+- Key challenges or pain points they mentioned
+- Their goals, needs, or priorities
+- Important business facts or characteristics
+
+Write as if explaining to a colleague: "Here's what I learned about this company..."
+
+Format as 3-5 bullet points using simple business language. Each point should be under 30 words.
+
+Respond with JSON:
+{
+  "insights": [
+    "Business insight 1 about their company",
+    "Business insight 2 about their operations", 
+    "Business insight 3 about their situation"
+  ]
+}`;
+
+        const response = await callAI(prompt, true);
+        
+        if (response && response.insights) {
+          insightsContainer.innerHTML = `
+            <ul class="space-y-2">
+              ${response.insights.map(insight => `
+                <li class="flex items-start space-x-2">
+                  <span class="text-blue-600 font-bold">•</span>
+                  <span class="text-gray-700">${insight}</span>
+                </li>
+              `).join('')}
+            </ul>
+          `;
+        } else {
+          insightsContainer.innerHTML = `
+            <p class="text-gray-600">Based on your responses, we have a clear understanding of your ${section.name.toLowerCase()} and business context. Thank you for providing detailed information.</p>
+          `;
+        }
+        
+      } catch (error) {
+        console.error('Error generating section insights:', error);
+        document.getElementById('section-insights').innerHTML = `
+          <p class="text-gray-600">Based on your responses, we have a clear understanding of your ${section.name.toLowerCase()} and business context. Thank you for providing detailed information.</p>
+        `;
+      }
+    }
+    
+    function reattemptSection() {
+      const currentSection = getCurrentSection();
+      
+      // Remove answers from this section
+      if (currentProject.answers) {
+        currentProject.answers = currentProject.answers.filter(answer => 
+          answer.questionIndex < currentSection.start || answer.questionIndex > currentSection.end
+        );
+      }
+      
+      // Reset to start of section
+      currentQuestionIndex = currentSection.start;
+      
+      // Hide modal and continue
+      document.getElementById('section-summary-modal').classList.add('hidden');
+      
+      showStatus(`Restarting ${currentSection.name} section`, 'blue');
+      debugLog('Section reattempt', { section: currentSection.name, startIndex: currentQuestionIndex });
+      
+      // Display first question of section
+      displayQuestion();
+    }
+    
+    function continueToNextSection() {
+      debugLog('continueToNextSection called', { currentQuestionIndex, currentSection: getCurrentSection() });
+      
+      // Hide modal
+      document.getElementById('section-summary-modal').classList.add('hidden');
+      
+      // Continue to next question (which will be next section)
+      showStatus('Continuing to next section...', 'green');
+      
+      // This will be handled by the normal nextQuestion flow
+      setTimeout(async () => {
+        debugLog('About to call nextQuestion from continueToNextSection');
+        await nextQuestion();
+      }, 500);
+    }
+    
+    // Update section progress indicators
+    function updateSectionProgress() {
+      const currentSection = getCurrentSection();
+      const currentPhaseData = PHASES[currentPhase];
+      
+      // Update phase header
+      const phaseTitle = document.querySelector('.sidebar h3');
+      if (phaseTitle) {
+        phaseTitle.textContent = currentPhaseData.name;
+      }
+      
+      // Get section count for current phase
+      const maxSections = Object.keys(currentPhaseData.sections).length;
+      
+      // Update all sections for current phase
+      for (let i = 1; i <= 6; i++) { // Maximum 6 sections to cover all phases
+        const sectionEl = document.getElementById(`section-${i}`);
+        if (!sectionEl) continue;
+        
+        if (i > maxSections) {
+          // Hide sections that don't exist in current phase
+          sectionEl.style.display = 'none';
+          continue;
+        } else {
+          sectionEl.style.display = 'block';
+        }
+        
+        const statusEl = sectionEl.querySelector('.section-status');
+        const nameEl = sectionEl.querySelector('.font-medium');
+        const questionEl = sectionEl.querySelector('.text-sm');
+        const sectionData = currentPhaseData.sections[i];
+        
+        if (sectionData) {
+          // Update section name and question range
+          nameEl.textContent = `${i}. ${sectionData.name}`;
+          questionEl.textContent = `Questions ${sectionData.start + 1}-${sectionData.end + 1}`;
+          
+          if (i < currentSection.number) {
+            // Completed section
+            sectionEl.className = 'section-item p-3 rounded-lg border-l-4 border-green-500 bg-green-50';
+            nameEl.className = 'font-medium text-green-900';
+            questionEl.className = 'text-sm text-green-600 mt-1';
+            statusEl.textContent = '✓';
+            statusEl.className = 'section-status text-green-600';
+          } else if (i === currentSection.number) {
+            // Current section
+            sectionEl.className = 'section-item p-3 rounded-lg border-l-4 border-blue-500 bg-blue-50';
+            nameEl.className = 'font-medium text-gray-900';
+            questionEl.className = 'text-sm text-gray-600 mt-1';
+            statusEl.textContent = '●';
+            statusEl.className = 'section-status text-blue-600';
+          } else {
+            // Future section
+            sectionEl.className = 'section-item p-3 rounded-lg border-l-4 border-gray-300 bg-gray-50';
+            nameEl.className = 'font-medium text-gray-500';
+            questionEl.className = 'text-sm text-gray-400 mt-1';
+            statusEl.textContent = '○';
+            statusEl.className = 'section-status text-gray-400';
+          }
+        }
+      }
+      
+      debugLog('Section progress updated', { 
+        phase: currentPhase, 
+        currentSection: currentSection.number, 
+        question: currentQuestionIndex + 1 
+      });
+    }
     
     // Debug logging
     function debugLog(message, data = null) {
@@ -482,14 +1473,14 @@
     async function generateNextQuestion() {
       debugLog('Starting question generation');
       
-      if (currentQuestionIndex === 0) {
-        debugLog('First question - using starter');
+      if (currentQuestionIndex === 0 && (!currentProject.answers || currentProject.answers.length === 0)) {
+        debugLog('First question - using organizational starter');
         return {
-          question: "Please describe your company: What industry are you in, how do you make money, and how large is your company?",
+          question: "Let's start with your organizational structure: How many legal entities does your organization have and in which countries do you operate?",
           sample_answers: [
-            "We're a manufacturing company in automotive parts, about 500 employees, $50M revenue",
-            "Technology services company, B2B SaaS solutions, 200 employees, growing 30% annually",
-            "Retail chain with 50 locations, selling consumer electronics, family-owned business"
+            "Single legal entity operating in the United States with 3 manufacturing facilities",
+            "5 legal entities across US, Canada, and Mexico with holding company structure",
+            "Complex multinational structure with 12 entities across Europe, Asia, and North America"
           ],
           isStarter: true
         };
@@ -511,16 +1502,102 @@
           `Q${i+1}: ${a.question}\nA${i+1}: ${a.answer}`
         ).join('\n\n');
         
-        const prompt = `You are an expert SAP consultant. Based on these previous answers from ${currentProject.company}, generate the next logical discovery question.
+        const currentSection = getCurrentSection();
+        
+        // Section-specific guidance
+        let sectionGuidance = "";
+        if (currentSection.name === "Organizations and Structure") {
+          sectionGuidance = `
+CRITICAL ENTITY DATA COLLECTION (Required for each legal entity):
+1. LEGAL ENTITY NAMES: Full legal names of all companies/entities
+2. LOCATIONS: Physical addresses, countries, regions for each entity
+3. LANGUAGES: Primary business languages used in each location
+4. CURRENCIES: Local currencies and reporting currency for each entity
+5. MAIN OPERATIONS: Core business activities performed at each entity/location
+6. REPORTING STRUCTURE: How entities relate to each other (parent/subsidiary)
+
+SYSTEMATIC APPROACH:
+- Start with total number of legal entities
+- For each entity, collect: Name, Location, Language, Currency, Main Operations
+- Ensure complete coverage - no entity should be missed
+- Validate entity list is comprehensive before moving to next section
+
+BUSINESS CONTEXT to also capture:
+- Industry verticals and business models
+- Ownership structure (public/private/holding company)
+- Company age, size, and growth trajectory
+- Key products and services per entity
+- Geographic market presence`;
+        } else if (currentSection.name === "Business Context & Strategic Drivers") {
+          sectionGuidance = `
+BUSINESS CONTEXT FOCUS:
+- Strategic business objectives and goals
+- Market position and competitive landscape
+- Growth drivers and business challenges
+- Regulatory requirements and compliance needs
+- Key performance indicators and metrics
+- Stakeholder expectations and requirements
+
+BUILD ON ORGANIZATIONAL FOUNDATION:
+- Reference the entities and locations already captured
+- Understand business relationships between entities
+- Explore how business strategy varies by geography/entity
+- Identify cross-entity synergies and dependencies`;
+        } else if (currentSection.name === "Current Systems & Operations") {
+          sectionGuidance = `
+SYSTEMS & OPERATIONS FOCUS:
+- Current technology landscape and systems
+- Business process flows and operations
+- System integrations and data flows
+- Operational challenges and pain points
+- Manual processes and workarounds
+- Technology limitations and gaps`;
+        } else if (currentSection.name === "Pain Points & Challenges") {
+          sectionGuidance = `
+PAIN POINTS FOCUS:
+- Specific operational challenges
+- System limitations and inefficiencies
+- Process bottlenecks and delays
+- Data quality and reporting issues
+- Compliance and regulatory challenges
+- Resource constraints and skill gaps`;
+        } else if (currentSection.name === "Future Vision & Requirements") {
+          sectionGuidance = `
+FUTURE VISION FOCUS:
+- Strategic goals and business objectives
+- Process improvement opportunities
+- Technology modernization needs
+- Growth and expansion plans
+- Digital transformation initiatives
+- Success criteria and expected outcomes`;
+        } else if (currentSection.name === "Organization Readiness") {
+          sectionGuidance = `
+READINESS ASSESSMENT FOCUS:
+- Change management capabilities
+- Resource availability and constraints
+- Timeline expectations and constraints
+- Risk tolerance and mitigation strategies
+- Training and support requirements
+- Executive sponsorship and governance`;
+        }
+        
+        const prompt = `You are an expert SAP consultant conducting a discovery interview for ${currentProject.company}. You are currently in the "${currentSection.name}" section.
 
 PREVIOUS ANSWERS:
 ${context}
 
+CURRENT SECTION FOCUS: ${currentSection.name}
+- Question ${currentQuestionIndex + 1} of ${currentSection.questions} in this section
+- Overall question ${currentQuestionIndex + 1} of 40
+${sectionGuidance}
+
 Generate a follow-up question that:
 - Builds on their specific answers
-- Is relevant to SAP implementation planning
-- Digs deeper into their situation
-- Is concise (under 20 words)
+- Focuses on ${currentSection.name.toLowerCase()} topics
+- For organizational section: SYSTEMATICALLY collects entity names, locations, languages, currencies, operations
+- Ensures complete entity data collection - ask for specific details like "What is the exact legal name?" "Which currency?" "What language?"
+- Pursues comprehensive coverage of all entities before moving to business context
+- Is concise (under 25 words)
 
 Also provide 3 realistic sample answers based on their industry/context.
 
@@ -615,18 +1692,39 @@ Respond with JSON:
     function switchToInterview() {
       document.getElementById('welcome-view').classList.add('hidden');
       document.getElementById('interview-view').classList.remove('hidden');
+      
+      // Show auto mode toggle button
+      document.getElementById('auto-mode-toggle').classList.remove('hidden');
     }
     
     function switchToWelcome() {
       document.getElementById('interview-view').classList.add('hidden');
       document.getElementById('welcome-view').classList.remove('hidden');
+      
+      // Hide auto mode toggle button
+      document.getElementById('auto-mode-toggle').classList.add('hidden');
+      
+      // Disable auto mode when leaving interview
+      if (autoMode) {
+        toggleAutoMode();
+      }
     }
     
     function updateProgress() {
-      const total = 32;
+      // Get total questions for current phase
+      const currentPhaseData = PHASES[currentPhase];
+      const total = Math.max(...Object.values(currentPhaseData.sections).map(s => s.end)) + 1;
       const progress = ((currentQuestionIndex + 1) / total) * 100;
+      const currentSection = getCurrentSection();
+      
       document.getElementById('progress-bar').style.width = progress + '%';
       document.getElementById('progress-text').textContent = `Question ${currentQuestionIndex + 1} of ${total}`;
+      
+      // Update section title
+      document.getElementById('section-title').textContent = currentSection.name;
+      
+      // Update section progress indicators
+      updateSectionProgress();
     }
     
     async function displayQuestion() {
@@ -679,6 +1777,11 @@ Respond with JSON:
         document.getElementById('answer-input').value = '';
         document.getElementById('answer-input').focus();
         
+        // Trigger auto answering if auto mode is enabled
+        if (autoMode) {
+          startAutoAnswering();
+        }
+        
       } catch (error) {
         debugLog('Error displaying question', error);
         showStatus('Error loading question', 'red');
@@ -686,10 +1789,20 @@ Respond with JSON:
     }
     
     async function nextQuestion() {
+      const oldIndex = currentQuestionIndex;
       currentQuestionIndex++;
-      debugLog(`Moving to question ${currentQuestionIndex + 1}`);
+      debugLog(`Moving to question ${currentQuestionIndex + 1}`, { 
+        oldIndex, 
+        newIndex: currentQuestionIndex, 
+        oldSection: getCurrentSectionForIndex(oldIndex),
+        newSection: getCurrentSection()
+      });
       
-      if (currentQuestionIndex >= 32) {
+      // Get max questions for current phase
+      const currentPhaseData = PHASES[currentPhase];
+      const maxQuestions = Math.max(...Object.values(currentPhaseData.sections).map(s => s.end)) + 1;
+      
+      if (currentQuestionIndex >= maxQuestions) {
         showStatus('Interview completed! Thank you.', 'green');
         setTimeout(() => switchToWelcome(), 3000);
         return;
@@ -725,11 +1838,43 @@ Respond with JSON:
       // Clear the input
       document.getElementById('answer-input').value = '';
       
+      // Check if we just completed a section
+      const justCompletedSection = isCompletingSection();
+      debugLog('saveAnswer section completion check', {
+        justCompletedSection,
+        autoMode,
+        currentQuestionIndex
+      });
+      
       // Update processing message for next question generation
       setTimeout(async () => {
+        if (justCompletedSection) {
+          debugLog('Section completed, checking auto mode', { autoMode });
+          // Show section summary (unless in auto mode)
+          if (!autoMode) {
+            debugLog('Showing section summary modal');
+            showProcessing('Generating section summary...');
+            try {
+              await autoSave(); // Save before showing summary
+              await showSectionSummary();
+            } finally {
+              hideProcessing();
+            }
+            return; // Exit early, user will click continue
+          } else {
+            // Auto mode: skip summary and continue
+            debugLog('Auto mode enabled, skipping section summary');
+            showStatus('Auto mode: Skipping section summary', 'blue');
+          }
+        } else {
+          debugLog('Section not completed, proceeding to next question');
+        }
+        
+        // Normal progression
         showProcessing('AI generating your next question...');
         try {
           await nextQuestion();
+          await autoSave(); // Auto-save after each answer
         } finally {
           hideProcessing();
         }
@@ -757,6 +1902,13 @@ Respond with JSON:
         document.getElementById('debug-toggle').textContent = '🐛 Debug';
       });
       
+      // Auto mode toggle
+      document.getElementById('auto-mode-btn').addEventListener('click', toggleAutoMode);
+      
+      // Section summary modal
+      document.getElementById('reattempt-section').addEventListener('click', reattemptSection);
+      document.getElementById('continue-to-next').addEventListener('click', continueToNextSection);
+      
       // Other event listeners
       document.getElementById('reload-config').addEventListener('click', loadConfig);
       
@@ -768,12 +1920,19 @@ Respond with JSON:
         document.getElementById('settings-modal').classList.add('hidden');
       });
       
-      document.getElementById('start-new-project').addEventListener('click', function() {
+      document.getElementById('start-new-project').addEventListener('click', async function() {
         const projectName = document.getElementById('project-name').value.trim();
-        const companyName = document.getElementById('company-name').value.trim();
+        const userName = document.getElementById('user-name').value.trim();
+        const userRole = document.getElementById('user-role').value.trim();
+        const departmentName = document.getElementById('department-name').value.trim();
         
-        if (!projectName || !companyName) {
-          showStatus('Please enter project and company name', 'red');
+        if (!projectName || !userName || !userRole) {
+          showStatus('Please fill in all required fields', 'red');
+          return;
+        }
+        
+        if (currentPhase >= 2 && !departmentName) {
+          showStatus('Please enter department/entity name for this phase', 'red');
           return;
         }
         
@@ -782,20 +1941,102 @@ Respond with JSON:
           return;
         }
         
-        currentProject = {
-          name: projectName,
-          company: companyName,
-          createdAt: new Date().toISOString(),
-          answers: []
+        // Set up user session
+        currentUser = {
+          name: userName,
+          role: userRole,
+          department: departmentName || null,
+          sessionStart: new Date().toISOString()
         };
         
-        currentQuestionIndex = 0;
-        document.getElementById('project-info').textContent = `${projectName} - ${companyName}`;
+        if (departmentName) {
+          currentDepartment = departmentName;
+        }
         
-        debugLog('Starting new project', currentProject);
+        // Try to load existing session first
+        const sessionLoaded = await loadSession(projectName);
+        
+        if (!sessionLoaded) {
+          // Create new project
+          currentProject = {
+            name: projectName,
+            phase: currentPhase,
+            createdAt: new Date().toISOString(),
+            answers: []
+          };
+          currentQuestionIndex = 0;
+        } else {
+          // Session loaded - ensure user details are updated if they changed
+          if (currentUser) {
+            currentUser.name = userName;
+            currentUser.role = userRole;
+            if (departmentName) {
+              currentUser.department = departmentName;
+              currentDepartment = departmentName;
+            }
+          }
+        }
+        
+        // Update project info display
+        const phaseInfo = PHASES[currentPhase];
+        document.getElementById('project-info').textContent = `${projectName} - ${phaseInfo.name} - ${userName}${departmentName ? ' (' + departmentName + ')' : ''}`;
+        
+        debugLog('Starting session', { 
+          project: currentProject, 
+          user: currentUser, 
+          phase: currentPhase 
+        });
+        
         switchToInterview();
-        displayQuestion();
-        showStatus(`Started project: ${projectName}`, 'green');
+        await displayQuestion();
+        showStatus(`Started ${phaseInfo.name} session`, 'green');
+        
+        // Set up auto-save interval
+        setInterval(autoSave, 30000); // Auto-save every 30 seconds
+      });
+      
+      // Load existing session
+      document.getElementById('load-session').addEventListener('click', async function() {
+        const projectName = document.getElementById('project-name').value.trim();
+        
+        if (!projectName) {
+          showStatus('Please enter project name to load session', 'red');
+          return;
+        }
+        
+        const sessionLoaded = await loadSession(projectName);
+        
+        if (sessionLoaded) {
+          // Update UI with loaded session
+          document.getElementById('user-name').value = currentUser?.name || '';
+          document.getElementById('user-role').value = currentUser?.role || '';
+          if (currentDepartment) {
+            document.getElementById('department-name').value = currentDepartment;
+          }
+          
+          // Select correct phase
+          selectPhase(currentPhase);
+          
+          // Automatically start the interview at the correct question
+          const phaseInfo = PHASES[currentPhase];
+          document.getElementById('project-info').textContent = `${currentProject.name} - ${phaseInfo.name} - ${currentUser?.name || 'Unknown User'}${currentDepartment ? ' (' + currentDepartment + ')' : ''}`;
+          
+          switchToInterview();
+          await displayQuestion();
+          
+          showStatus(`Session resumed: Question ${currentQuestionIndex + 1}, ${currentProject.answers.length} answers found`, 'green');
+          debugLog('Session loaded and resumed', { 
+            project: currentProject.name, 
+            phase: currentPhase, 
+            questionIndex: currentQuestionIndex,
+            totalAnswers: currentProject.answers.length
+          });
+          
+          // Set up auto-save interval
+          setInterval(autoSave, 30000);
+        } else {
+          showStatus('No existing session found for this project', 'yellow');
+        }
       });
       
       document.getElementById('back-to-welcome').addEventListener('click', switchToWelcome);

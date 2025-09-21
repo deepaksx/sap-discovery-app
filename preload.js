@@ -4,8 +4,9 @@ const { contextBridge, ipcRenderer } = require('electron');
 // the ipcRenderer without exposing the entire object
 contextBridge.exposeInMainWorld('electronAPI', {
   // File operations
+  saveFile: (fileName, content) => ipcRenderer.invoke('save-file', fileName, content),
   saveFileDialog: (defaultName, content) => ipcRenderer.invoke('save-file-dialog', defaultName, content),
-  readFile: (filePath) => ipcRenderer.invoke('read-file', filePath),
+  readFile: (fileName) => ipcRenderer.invoke('read-file', fileName),
   
   // Configuration management
   getConfig: () => ipcRenderer.invoke('get-config'),

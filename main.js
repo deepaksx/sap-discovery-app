@@ -142,6 +142,23 @@ app.on('activate', () => {
 });
 
 // IPC handlers for file operations
+// Save file directly (for auto-save functionality)
+ipcMain.handle('save-file', async (event, fileName, content) => {
+  try {
+    const filePath = path.join(__dirname, 'data', fileName);
+    
+    // Ensure data directory exists
+    await fs.mkdir(path.dirname(filePath), { recursive: true });
+    
+    await fs.writeFile(filePath, content, 'utf8');
+    console.log(`File saved: ${fileName}`);
+    return { success: true, path: filePath };
+  } catch (error) {
+    console.error(`Failed to save file ${fileName}:`, error);
+    return { success: false, error: error.message };
+  }
+});
+
 ipcMain.handle('save-file-dialog', async (event, defaultName, content) => {
   const result = await dialog.showSaveDialog(mainWindow, {
     defaultPath: defaultName,
@@ -164,12 +181,20 @@ ipcMain.handle('save-file-dialog', async (event, defaultName, content) => {
   return { success: false, canceled: true };
 });
 
-ipcMain.handle('read-file', async (event, filePath) => {
+ipcMain.handle('read-file', async (event, fileName) => {
   try {
-    const content = await fs.readFile(filePath, 'utf8');
+    // First try relative to data directory
+    let filePath = path.join(__dirname, 'data', fileName);
+    let content = await fs.readFile(filePath, 'utf8');
     return { success: true, content };
   } catch (error) {
-    return { success: false, error: error.message };
+    try {
+      // Fallback to absolute path (for backwards compatibility)
+      const content = await fs.readFile(fileName, 'utf8');
+      return { success: true, content };
+    } catch (fallbackError) {
+      return { success: false, error: fallbackError.message };
+    }
   }
 });
 
