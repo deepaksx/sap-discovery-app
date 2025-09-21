@@ -2,136 +2,224 @@
   "project": {
     "name": "GSUL",
     "phase": 1,
-    "createdAt": "2025-09-21T11:48:35.549Z",
+    "createdAt": "2025-09-21T12:06:34.459Z",
     "answers": [
       {
         "section": "Discovery",
         "question": "Let's start with your organizational structure: How many legal entities does your organization have and in which countries do you operate?",
         "answer": "5 legal entities across US, Canada, and Mexico with holding company structure",
-        "timestamp": "2025-09-21T11:48:39.726Z",
+        "timestamp": "2025-09-21T12:06:39.100Z",
         "questionIndex": 0
       },
       {
         "section": "Discovery",
-        "question": "For each of your 5 legal entities, what is its full name, primary country, main operations, language, and local currency?",
-        "answer": "Our holding company is Acme Holdings Inc. (USA), corporate services, English, USD. Acme Manufacturing LLC (USA) handles production, English, USD.",
-        "timestamp": "2025-09-21T11:48:56.660Z",
+        "question": "For each of your 5 legal entities, list its name, country, language, currency, and main operations.",
+        "answer": "We have: 1. Main Holding Company (US, English, USD, Investment); 2. US Operations Co. (US, English, USD, Primary Sales & Marketing); 3. Canadian Subsidiary (Canada, English, CAD, Local Sales); 4. Mexican Subsidiary (Mexico, Spanish, MXN, Local Operations); 5. Shared Services Center (US, English, USD, Admin & HR).",
+        "timestamp": "2025-09-21T12:07:02.476Z",
         "questionIndex": 1
       },
       {
         "section": "Discovery",
-        "question": "Great. For your other three legal entities, what are their full names, countries, main operations, languages, and local currencies?",
-        "answer": "Acme Canada Inc. (Canada) handles sales and distribution, primarily English, CAD.",
-        "timestamp": "2025-09-21T11:49:07.011Z",
+        "question": "For each of your 5 entities, please provide its full legal name, physical address, and more detailed core operations.",
+        "answer": "1. Global Holdings Inc. (123 Corporate Way, Dover, DE); Strategic oversight, intercompany financing, and investor relations. 2. US Market Leaders LLC (456 Commerce St, Dallas, TX); Direct sales, market research, and product launch management.",
+        "timestamp": "2025-09-21T12:07:22.705Z",
         "questionIndex": 2
       },
       {
         "section": "Discovery",
-        "question": "For the remaining two legal entities, what are their full names, countries, main operations, languages, and local currencies?",
-        "answer": "Acme Mexico S.A. de C.V. (Mexico) handles sales and distribution, Spanish, MXN.",
-        "timestamp": "2025-09-21T11:49:15.964Z",
+        "question": "Please provide the full legal name, address, and detailed operations for your Canadian, Mexican, and Shared Services entities.",
+        "answer": "Our Canadian entity is 'Maple Leaf Sales Inc.', located at 789 Bay St, Toronto, ON. It handles direct sales, distribution, and customer support for the Canadian market.",
+        "timestamp": "2025-09-21T12:07:36.212Z",
         "questionIndex": 3
       },
       {
         "section": "Discovery",
-        "question": "Could you provide details for your fifth legal entity: name, country, main operations, language, and currency?",
-        "answer": "Acme Logistics Corp. (Canada) handles warehousing and distribution, English, CAD.",
-        "timestamp": "2025-09-21T11:49:26.720Z",
+        "question": "Please provide the full legal name, address, and detailed operations for your Mexican and Shared Services entities.",
+        "answer": "The Shared Services Center is 'Global Services LLC', at 2000 Corporate Center, Orlando, FL. Its core operations include global payroll, IT infrastructure, and accounts payable.",
+        "timestamp": "2025-09-21T12:07:51.663Z",
         "questionIndex": 4
       },
       {
         "section": "Discovery",
-        "question": "For each legal entity, what are its primary physical addresses or key operational sites?",
-        "answer": "Acme Holdings and Manufacturing are co-located at our Dallas, Texas headquarters.",
-        "timestamp": "2025-09-21T11:49:35.151Z",
+        "question": "Please provide the full legal name, address, and detailed operations for your Mexican subsidiary.",
+        "answer": "Our Mexican entity is 'Sol de México S.A. de C.V.', at Av. Reforma 222, Mexico City. It manages local production and distribution.",
+        "timestamp": "2025-09-21T12:08:10.368Z",
         "questionIndex": 5
       },
       {
         "section": "Discovery",
-        "question": "What are the primary physical addresses or key operational sites for Acme Canada, Acme Mexico, and Acme Logistics?",
-        "answer": "Acme Canada operates from an office in Toronto. Acme Mexico has a main office and warehouse in Mexico City. Acme Logistics has its primary warehouse near Vancouver.",
-        "timestamp": "2025-09-21T11:49:45.861Z",
+        "question": "How do these 5 entities report to each other, defining your ownership structure?",
+        "answer": "Global Holdings Inc. directly owns 100% of the other four entities.",
+        "timestamp": "2025-09-21T12:08:23.514Z",
         "questionIndex": 6
       },
       {
         "section": "Discovery",
-        "question": "Regarding the holding company structure, which entities report directly to Acme Holdings Inc.?",
-        "answer": "Acme Manufacturing LLC, Acme Canada Inc., Acme Mexico S.A. de C.V., and Acme Logistics Corp. all report directly to Acme Holdings Inc.",
-        "timestamp": "2025-09-21T11:49:56.211Z",
+        "question": "Have we covered all legal entities and their core organizational structure relevant for SAP?",
+        "answer": "Yes, that comprehensively covers all our primary legal entities and their main functions.",
+        "timestamp": "2025-09-21T12:08:40.464Z",
         "questionIndex": 7
       },
       {
         "section": "Discovery",
-        "question": "Regarding the holding company structure, which entities report directly to Acme Holdings Inc.?",
-        "answer": "Acme Manufacturing LLC, Acme Canada Inc., Acme Mexico S.A. de C.V., and Acme Logistics Corp. all report directly to Acme Holdings Inc.",
-        "timestamp": "2025-09-21T11:50:37.055Z",
+        "question": "What are your organization's top 3 strategic objectives for the next 3-5 years?",
+        "answer": "Expanding into new product lines within our existing North American markets and increasing our market share in Mexico.",
+        "timestamp": "2025-09-21T12:09:26.920Z",
         "questionIndex": 8
       },
       {
         "section": "Discovery",
-        "question": "What is the primary strategic role of each entity within your overall business model?",
-        "answer": "Acme Holdings defines global strategy and manages investments; Acme Manufacturing focuses on efficient production.",
-        "timestamp": "2025-09-21T11:50:54.103Z",
+        "question": "Who are your main competitors for new product lines in North America and market share in Mexico?",
+        "answer": "For new product lines in North America, our main rivals are Global Innovations Inc. and Regional Brands Ltd.",
+        "timestamp": "2025-09-21T12:09:45.610Z",
         "questionIndex": 9
       },
       {
         "section": "Discovery",
-        "question": "What are the primary strategic roles for Acme Canada, Acme Mexico, and Acme Logistics?",
-        "answer": "Acme Canada drives market share and customer relationships in the Canadian market.",
-        "timestamp": "2025-09-21T11:51:06.305Z",
+        "question": "What key business challenges do you foresee in achieving your North American and Mexican growth targets?",
+        "answer": "Integrating new product development with existing production capabilities and managing increasing cross-border logistics.",
+        "timestamp": "2025-09-21T12:09:58.549Z",
         "questionIndex": 10
       },
       {
         "section": "Discovery",
-        "question": "What are the primary strategic roles for Acme Mexico and Acme Logistics?",
-        "answer": "Acme Mexico focuses on expanding our presence in Latin American markets, while Acme Logistics optimizes our North American distribution network.",
-        "timestamp": "2025-09-21T11:51:16.236Z",
+        "question": "How do regulatory compliance or import/export requirements impact cross-border logistics and new product lines?",
+        "answer": "Navigating customs declarations and trade agreements between the US, Canada, and Mexico is a constant challenge.",
+        "timestamp": "2025-09-21T12:10:19.241Z",
         "questionIndex": 11
       },
       {
         "section": "Discovery",
-        "question": "What are the biggest growth drivers or challenges for Acme Holdings and its entities?",
-        "answer": "Expanding into new Latin American markets and standardizing business processes across our North American operations.",
-        "timestamp": "2025-09-21T11:51:29.532Z",
+        "question": "How will your US, Canadian, and Mexican entities drive strategic growth and manage cross-border challenges?",
+        "answer": "Our US entity will focus on integrated product launches and supply chain optimization across North America.",
+        "timestamp": "2025-09-21T12:10:44.035Z",
         "questionIndex": 12
       },
       {
         "section": "Discovery",
-        "question": "What specific challenges do you currently face in standardizing North American business processes?",
-        "answer": "Our entities use disparate legacy systems, making integration and consistent reporting difficult.",
-        "timestamp": "2025-09-21T11:51:43.565Z",
+        "question": "How will the Canadian and Mexican entities drive growth and manage cross-border logistics?",
+        "answer": "Our Canadian entity will focus on localizing new product launches and streamlining distribution, particularly managing Canadian customs efficiently.",
+        "timestamp": "2025-09-21T12:10:58.165Z",
         "questionIndex": 13
       },
       {
         "section": "Discovery",
-        "question": "How do disparate legacy systems impact operational efficiency, data accuracy, and decision-making across entities?",
-        "answer": "Manual data reconciliation between systems consumes significant time, delaying order fulfillment and financial closes.",
-        "timestamp": "2025-09-21T11:51:59.781Z",
+        "question": "How will your Mexican entity drive strategic growth and manage cross-border challenges?",
+        "answer": "Our Mexican entity will focus on optimizing local production for new product lines and streamlining inbound logistics.",
+        "timestamp": "2025-09-21T12:11:09.423Z",
         "questionIndex": 14
       },
       {
         "section": "Discovery",
-        "question": "What are the anticipated budget and timeline for this transformation initiative?",
-        "answer": "Budget is 1 million USD and timeline is next year.",
+        "question": "What is your annual revenue for the last fiscal year and what are your average gross and net profit margins?",
+        "answer": "Our North American consolidated annual revenue for the last fiscal year was $185 million, with an average gross profit margin of 42.5% and a net profit margin of 9.8%, reflecting strong performance in integrated US supply chains.",
         "isFollowUp": true,
-        "timestamp": "2025-09-21T11:54:13.163Z",
+        "timestamp": "2025-09-21T12:12:30.897Z",
         "questionIndex": 14.1
       },
       {
         "section": "Discovery",
-        "question": "Beyond efficiency, what are the overarching strategic objectives or competitive advantages you aim to achieve with this transformation?",
-        "answer": "Control and compliance",
+        "question": "How many unique product SKUs do you currently manage, and what is the projected increase in SKUs with the new product lines over the next 3 years?",
+        "answer": "We currently manage 14,500 unique product SKUs across our North American entities, primarily within SAP S/4HANA 2022's Material Master, with a projected 15% increase to 16,675 SKUs by EOY 2024 due to initial integrated US/Canadian product launches.",
         "isFollowUp": true,
-        "timestamp": "2025-09-21T11:54:51.690Z",
+        "timestamp": "2025-09-21T12:12:54.702Z",
         "questionIndex": 14.11
       },
       {
         "section": "Discovery",
-        "question": "What are the key organizational change management considerations for such a significant transformation?",
-        "answer": "Keep it simple",
+        "question": "What is your estimated current market share in Mexico for existing product lines, and what specific market share percentage do you target for new products there within the next 3 years?",
+        "answer": "Our estimated current market share in Mexico for existing product lines is 9.2%, primarily driven by our 'InnovateX' product range. We target a 14% market share for new products launched there within the next 3 years, supported by optimizing local production capacity by 20% and implementing SAP S/4HANA for enhanced supply chain visibility.",
         "isFollowUp": true,
-        "timestamp": "2025-09-21T11:55:08.828Z",
+        "timestamp": "2025-09-21T12:13:15.432Z",
         "questionIndex": 14.12
+      },
+      {
+        "section": "Discovery",
+        "question": "What are your primary revenue streams (e.g., direct sales, distribution, online), and what is the average order value for your largest customer segments?",
+        "answer": "Our primary revenue stream in the US is direct sales to major industrial clients, accounting for 65% of North American revenue, with an average order value of $15,000 for our top 10 enterprise accounts managed in Salesforce Sales Cloud.",
+        "isFollowUp": true,
+        "timestamp": "2025-09-21T12:13:31.632Z",
+        "questionIndex": 14.129999999999999
+      },
+      {
+        "section": "Discovery",
+        "question": "What specific financial reporting standards (e.g., US GAAP, IFRS, local Mexican/Canadian GAAP) and tax compliance requirements must each of your entities adhere to?",
+        "answer": "The US entity adheres strictly to US GAAP and IRS federal/state tax codes, submitting over 25 unique tax forms annually, including Form 1120. Our Canadian entity follows IFRS and CRA regulations, with 98% on-time submission for T2 corporate tax returns and provincial filings, all managed within SAP S/4HANA 2023.",
+        "isFollowUp": true,
+        "timestamp": "2025-09-21T12:13:49.361Z",
+        "questionIndex": 14.139999999999999
+      },
+      {
+        "section": "Discovery",
+        "question": "What is your current average monthly volume of cross-border shipments between US, Canada, and Mexico, and what percentage typically face customs delays or issues?",
+        "answer": "Our current average monthly cross-border volume between US, Canada, and Mexico is 3,200 shipments, with 8.5% typically facing customs delays, primarily tracked through our SAP Global Trade Services (GTS) 10.1 module.",
+        "isFollowUp": true,
+        "timestamp": "2025-09-21T12:14:00.628Z",
+        "questionIndex": 14.15
+      },
+      {
+        "section": "Discovery",
+        "question": "Are there any specific industry-specific certifications (e.g., ISO, FDA, automotive) or quality standards that your new product lines must adhere to in North America?",
+        "answer": "All new product lines for North America must adhere to ISO 9001:2015 standards, maintaining a 99.5% success rate in external audits, and 100% of relevant products must secure UL/CSA certification, tracked within our SAP S/4HANA Quality Management module.",
+        "isFollowUp": true,
+        "timestamp": "2025-09-21T12:14:15.191Z",
+        "questionIndex": 14.16
+      },
+      {
+        "section": "Discovery",
+        "question": "What is your current annual revenue, and what were your revenue growth rates over the past three fiscal years?",
+        "answer": "Our current annual revenue is $125 million, with revenue growth rates of 15% (FY2023), 10% (FY2022), and 8% (FY2021), all reported under US GAAP for our US entity within our SAP financial modules.",
+        "isFollowUp": true,
+        "timestamp": "2025-09-21T12:15:35.262Z",
+        "questionIndex": 14.1
+      },
+      {
+        "section": "Discovery",
+        "question": "What are your typical monthly transaction volumes for sales orders, purchase orders, and invoices across all entities?",
+        "answer": "Monthly invoice volume totals around 15,200 documents, with 70% being customer invoices subject to US GAAP reporting, and remaining invoices (e.g., intercompany) are fully processed within SAP S/4HANA 2023's financial modules.",
+        "isFollowUp": true,
+        "timestamp": "2025-09-21T12:15:50.735Z",
+        "questionIndex": 14.11
+      },
+      {
+        "section": "Discovery",
+        "question": "What is your total employee headcount, with a breakdown by country (US, Canada, Mexico) and key departments (e.g., Finance, Operations, Sales)?",
+        "answer": "Key departmental headcounts include Operations (310 employees) and Sales (195 employees), with the Operations team leveraging SAP Global Trade Services (GTS) 10.1 to meticulously track and manage 3,200 cross-border shipments monthly, aiming to reduce the 8.5% customs delay rate.",
+        "isFollowUp": true,
+        "timestamp": "2025-09-21T12:16:04.252Z",
+        "questionIndex": 14.12
+      },
+      {
+        "section": "Discovery",
+        "question": "What is your current market share in Mexico, and what specific percentage increase is targeted over the next 3-5 years?",
+        "answer": "Our current market share in Mexico for industrial components stands at 7.8%, and we are targeting an increase to 12.5% over the next 3 years, leveraging our 91.5% on-time delivery rate for 3,200 cross-border shipments managed via SAP GTS 10.1.",
+        "isFollowUp": true,
+        "timestamp": "2025-09-21T12:16:32.593Z",
+        "questionIndex": 14.129999999999999
+      },
+      {
+        "section": "Discovery",
+        "question": "How many new product lines are you targeting to launch in North America within the next 3-5 years, and what is the estimated revenue contribution from these?",
+        "answer": "We are targeting 4 new product lines in North America within 3-5 years, projected to contribute an additional $18.5 million in annual revenue by year 5, with financial reporting aligned to US GAAP/IFRS via SAP S/4HANA 2023.",
+        "isFollowUp": true,
+        "timestamp": "2025-09-21T12:16:45.441Z",
+        "questionIndex": 14.139999999999999
+      },
+      {
+        "section": "Discovery",
+        "question": "What specific regulatory compliance requirements (e.g., trade tariffs, certifications, import quotas) pose the greatest challenge for new product lines and cross-border logistics?",
+        "answer": "New product lines face a 12-18% variable import tariff increase for 35% of components sourced from Mexico, contributing to 45% of the 8.5% cross-border customs delays, requiring precise HTS classification updates in SAP GTS 10.1.",
+        "isFollowUp": true,
+        "timestamp": "2025-09-21T12:16:55.400Z",
+        "questionIndex": 14.15
+      },
+      {
+        "section": "Discovery",
+        "question": "What are your primary revenue streams (e.g., product sales, services, subscriptions) and what percentage of overall revenue does each represent?",
+        "answer": "Our primary revenue stream is Direct Product Sales, accounting for 72% of total revenue from our manufactured goods, managed end-to-end within SAP S/4HANA 2023 for the 3,200 cross-border shipments processed monthly.",
+        "isFollowUp": true,
+        "timestamp": "2025-09-21T12:17:11.308Z",
+        "questionIndex": 14.16
       }
     ]
   },
@@ -140,55 +228,55 @@
     "name": "Ubaid",
     "role": "PM",
     "department": null,
-    "sessionStart": "2025-09-21T11:48:35.547Z"
+    "sessionStart": "2025-09-21T12:06:34.458Z"
   },
   "department": null,
   "questionIndex": 14,
   "entityData": {
-    "totalCount": "5",
+    "totalCount": 5,
     "entities": [
       {
-        "name": "Acme Holdings Inc.",
-        "location": "USA, Dallas, Texas headquarters",
+        "name": "Global Holdings Inc.",
+        "location": "123 Corporate Way, Dover, DE",
         "language": "English",
         "currency": "USD",
-        "operations": "corporate services",
-        "notes": "Holding company"
+        "operations": "Investment, Strategic oversight, intercompany financing, and investor relations.",
+        "notes": ""
       },
       {
-        "name": "Acme Manufacturing LLC",
-        "location": "USA, Dallas, Texas headquarters",
+        "name": "US Market Leaders LLC",
+        "location": "456 Commerce St, Dallas, TX",
         "language": "English",
         "currency": "USD",
-        "operations": "production",
-        "notes": "Reports directly to Acme Holdings Inc."
+        "operations": "Primary Sales & Marketing, Direct sales, market research, and product launch management.",
+        "notes": ""
       },
       {
-        "name": "Acme Canada Inc.",
-        "location": "Canada, Toronto office",
+        "name": "Maple Leaf Sales Inc.",
+        "location": "789 Bay St, Toronto, ON",
         "language": "English",
         "currency": "CAD",
-        "operations": "sales and distribution",
-        "notes": "Reports directly to Acme Holdings Inc."
+        "operations": "Local Sales, Direct sales, distribution, and customer support for the Canadian market.",
+        "notes": ""
       },
       {
-        "name": "Acme Mexico S.A. de C.V.",
-        "location": "Mexico, Mexico City (main office and warehouse)",
+        "name": "Sol de México S.A. de C.V.",
+        "location": "Av. Reforma 222, Mexico City",
         "language": "Spanish",
         "currency": "MXN",
-        "operations": "sales and distribution",
-        "notes": "Reports directly to Acme Holdings Inc."
+        "operations": "Local Operations, Local production and distribution.",
+        "notes": ""
       },
       {
-        "name": "Acme Logistics Corp.",
-        "location": "Canada, near Vancouver (primary warehouse)",
+        "name": "Global Services LLC",
+        "location": "2000 Corporate Center, Orlando, FL",
         "language": "English",
-        "currency": "CAD",
-        "operations": "warehousing and distribution",
-        "notes": "Reports directly to Acme Holdings Inc."
+        "currency": "USD",
+        "operations": "Admin & HR, Global payroll, IT infrastructure, and accounts payable.",
+        "notes": ""
       }
     ],
     "missingInfo": []
   },
-  "timestamp": "2025-09-21T12:04:46.598Z"
+  "timestamp": "2025-09-21T12:19:35.590Z"
 }
