@@ -1414,22 +1414,14 @@ Respond with JSON:
       // Show follow-up questions interface if needed (but not if 3+ already completed)
       const followUpHtml = gapAnalysis.followUpQuestions && gapAnalysis.followUpQuestions.length > 0 && followUpCount < 3 ? `
         <div class="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
-          <h4 class="font-medium text-blue-800 mb-3 flex items-center">
-            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-            Suggested Follow-Up Questions
+          <h4 class="font-medium text-blue-800 mb-3">
+            📋 Additional Questions Available
           </h4>
-          <div id="follow-up-questions" class="space-y-2 mb-4">
-            ${gapAnalysis.followUpQuestions.map((question, index) => `
-              <div class="p-3 bg-white border border-blue-100 rounded hover:bg-blue-25 transition-colors">
-                <div class="text-sm font-medium text-blue-900">Q${index + 1}: ${question}</div>
-                <div class="text-xs text-blue-600 mt-1">Click "Ask Follow-Up Questions" below to address this</div>
-              </div>
-            `).join('')}
-          </div>
+          <p class="text-sm text-blue-700 mb-4">
+            ${gapAnalysis.followUpQuestions.length} questions to gather more specific details for better SAP recommendations.
+          </p>
           <button id="start-follow-up-mode" class="btn-primary w-full" onclick="startFollowUpMode(${JSON.stringify(gapAnalysis.followUpQuestions).replace(/"/g, '&quot;')})">
-            🔍 Ask Follow-Up Questions (${gapAnalysis.followUpQuestions.length})
+            Answer Additional Questions (${gapAnalysis.followUpQuestions.length})
           </button>
         </div>
       ` : (followUpCount >= 3 ? `
@@ -1542,29 +1534,23 @@ Respond with JSON:
       originalQuestionContent = questionSection.innerHTML;
 
       questionSection.innerHTML = `
-        <div class="p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border-2 border-blue-200 mb-6">
-          <div class="flex items-center mb-3">
-            <svg class="w-6 h-6 text-blue-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-            <h3 class="text-lg font-semibold text-blue-900">Follow-Up Questions Mode</h3>
+        <div class="p-4 bg-blue-50 rounded-lg border border-blue-200 mb-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold text-blue-900">📋 Additional Questions</h3>
+            <span class="text-sm text-blue-600">To complete section analysis</span>
           </div>
-          <p class="text-blue-700 text-sm">
-            We're asking additional questions to complete your section information.
-            This will improve the quality of your discovery analysis and SAP recommendations.
-          </p>
         </div>
 
         <div id="follow-up-question-content">
           <!-- Follow-up questions will be inserted here -->
         </div>
 
-        <div class="mt-6 flex gap-3">
+        <div class="mt-4 flex gap-3">
           <button id="complete-follow-up" class="btn-primary flex-1" onclick="completeFollowUpMode()">
-            Complete Follow-Up & Return to Summary
+            ✓ Complete & Return to Summary
           </button>
           <button id="skip-follow-up" class="btn-secondary" onclick="skipAllFollowUp()">
-            Skip Follow-Up Questions
+            Skip These Questions
           </button>
         </div>
       `;
@@ -1588,40 +1574,31 @@ Respond with JSON:
 
       questionContent.innerHTML = `
         <div class="mb-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-sm font-medium text-blue-600">
-              Follow-Up Question ${currentFollowUpIndex + 1} of ${currentFollowUpQuestions.length}
-            </span>
-            <span class="text-xs px-2 py-1 rounded-full bg-blue-100 text-blue-800">
-              🔍 Gap Completion
-            </span>
+          <div class="text-sm text-blue-600 mb-2">
+            Question ${currentFollowUpIndex + 1} of ${currentFollowUpQuestions.length}
           </div>
-          <h3 class="text-xl font-bold text-gray-900 mb-2">${question}</h3>
-          <div class="text-sm text-gray-600 mb-4">
-            <strong>Why this matters:</strong> This information helps ensure comprehensive SAP discovery
-            and better implementation recommendations.
-          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-4">${question}</h3>
         </div>
 
-        <div class="bg-gray-50 rounded-lg p-4 mb-4">
-          <div class="text-sm text-gray-600 mb-2">AI-generated sample answers with specific metrics:</div>
-          <div id="follow-up-samples" class="space-y-2">
+        <div class="mb-4">
+          <div class="text-sm text-gray-600 mb-2">Sample answers with specific details:</div>
+          <div class="space-y-2">
             ${sampleAnswers.map((sample, index) => `
-              <div class="text-sm text-gray-700 p-3 bg-white rounded border cursor-pointer hover:bg-blue-50 transition-colors"
+              <div class="text-sm text-gray-700 p-3 bg-gray-50 rounded cursor-pointer hover:bg-blue-50 transition-colors"
                    onclick="selectFollowUpSample(this)">
-                • ${sample}
+                ${sample}
               </div>
             `).join('')}
           </div>
         </div>
 
         <textarea id="follow-up-answer-input"
-                  placeholder="Enter specific, measurable details with exact numbers, system names, and quantifiable metrics..."
-                  class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 min-h-32 mb-4"></textarea>
+                  placeholder="Provide specific details with numbers, system names, and measurable information..."
+                  class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 min-h-24 mb-4"></textarea>
 
         <div class="flex gap-3">
-          <button onclick="saveFollowUpAnswer()" class="btn-primary">Save Answer & Continue</button>
-          <button onclick="skipFollowUpQuestion()" class="btn-secondary">Skip This Question</button>
+          <button onclick="saveFollowUpAnswer()" class="btn-primary">Save & Continue</button>
+          <button onclick="skipFollowUpQuestion()" class="btn-secondary">Skip</button>
         </div>
       `;
 
