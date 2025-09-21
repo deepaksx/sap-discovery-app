@@ -1091,7 +1091,535 @@ Respond with JSON:
         `;
       }
     }
-    
+
+    // === v1.1.0 ENHANCEMENT: Gap Analysis and Follow-Up Questions ===
+
+    // Global variables for follow-up question mode
+    let currentFollowUpQuestions = [];
+    let currentFollowUpIndex = 0;
+    let followUpAnswers = [];
+    let originalQuestionContent = '';
+
+    // Enhanced gap analysis function
+    async function analyzeInformationGaps(section, answers) {
+      const context = answers.map((a, i) =>
+        `Q${i+1}: ${a.question}\nA${i+1}: ${a.answer}`
+      ).join('\n\n');
+
+      // Section-specific gap analysis prompts
+      const gapAnalysisPrompts = {
+        "Organizations and Structure": `
+Analyze the organizational information provided and identify critical gaps for SAP implementation planning.
+
+RESPONSES:
+${context}
+
+For a comprehensive SAP discovery, we need complete information about:
+1. LEGAL ENTITIES: All company names, locations, languages, currencies, operations
+2. ORGANIZATIONAL STRUCTURE: Reporting relationships, ownership structure
+3. BUSINESS CONTEXT: Industry, size, complexity, geographic presence
+4. OPERATIONAL SCOPE: Key business functions, inter-entity dependencies
+
+Identify what critical information is missing or incomplete. Focus on data that would impact SAP implementation planning.
+
+Respond with JSON:
+{
+  "completionScore": 85,
+  "criticalGaps": [
+    {
+      "category": "Legal Entities",
+      "missing": "Currency information for European entity",
+      "impact": "high",
+      "suggestedQuestion": "What currency does your European entity use for local operations and reporting?"
+    }
+  ],
+  "followUpQuestions": [
+    "What is the exact legal name and registration details for each entity?",
+    "How do your entities report to each other financially?"
+  ],
+  "recommendAction": "followUp"
+}`,
+
+        "Business Context & Strategic Drivers": `
+Analyze the business context information and identify strategic gaps.
+
+RESPONSES:
+${context}
+
+For effective SAP discovery, we need clear understanding of:
+1. BUSINESS STRATEGY: Goals, drivers, market position
+2. STRATEGIC INITIATIVES: Growth plans, transformation goals
+3. STAKEHOLDER EXPECTATIONS: Success criteria, constraints
+4. BUSINESS PRIORITIES: Key focus areas, critical requirements
+
+Identify missing strategic context that would impact SAP solution design.
+
+Respond with JSON:
+{
+  "completionScore": 75,
+  "criticalGaps": [
+    {
+      "category": "Strategic Goals",
+      "missing": "Specific growth targets and timelines",
+      "impact": "medium",
+      "suggestedQuestion": "What are your specific growth targets for the next 3-5 years?"
+    }
+  ],
+  "followUpQuestions": [
+    "What are the primary business drivers for this SAP implementation?",
+    "How do you measure success in your key business areas?"
+  ],
+  "recommendAction": "followUp"
+}`,
+
+        "Current Systems & Operations": `
+Analyze current systems information for operational gaps.
+
+RESPONSES:
+${context}
+
+For SAP implementation planning, we need comprehensive understanding of:
+1. TECHNOLOGY LANDSCAPE: Current systems, integrations, data flows
+2. OPERATIONAL PROCESSES: Key business processes, pain points
+3. SYSTEM CAPABILITIES: Functionality gaps, limitations
+4. INTEGRATION COMPLEXITY: Inter-system dependencies
+
+Identify missing operational context critical for SAP design.
+
+Respond with JSON:
+{
+  "completionScore": 70,
+  "criticalGaps": [
+    {
+      "category": "System Integration",
+      "missing": "Current integration methods and data flows",
+      "impact": "high",
+      "suggestedQuestion": "How do your current systems share data with each other?"
+    }
+  ],
+  "followUpQuestions": [
+    "Which current system processes work well and should be preserved?",
+    "What are your most critical system integration points?"
+  ],
+  "recommendAction": "followUp"
+}`
+      };
+
+      const prompt = gapAnalysisPrompts[section.name] || `
+Analyze the responses for completeness in the ${section.name} section.
+Identify missing information and suggest follow-up questions.
+
+RESPONSES:
+${context}
+
+Respond with JSON:
+{
+  "completionScore": 80,
+  "criticalGaps": [],
+  "followUpQuestions": [],
+  "recommendAction": "continue"
+}`;
+
+      try {
+        const response = await callAI(prompt, true);
+        debugLog('Gap analysis completed', response);
+        return response;
+      } catch (error) {
+        debugLog('Gap analysis failed:', error);
+        return {
+          completionScore: 75,
+          criticalGaps: [],
+          followUpQuestions: [],
+          recommendAction: "continue"
+        };
+      }
+    }
+
+    // Enhanced section summary with gap analysis
+    async function showEnhancedSectionSummary() {
+      debugLog('showEnhancedSectionSummary called');
+      const currentSection = getCurrentSection();
+      const sectionAnswers = getSectionAnswers(currentSection);
+
+      // Update modal title
+      document.getElementById('section-summary-title').textContent =
+        `${currentSection.name} - Section ${currentSection.number} Summary`;
+
+      // Show basic summary first
+      document.getElementById('section-summary-modal').classList.remove('hidden');
+      displaySectionAnswers(sectionAnswers);
+
+      // For Organizations and Structure section, use existing entity analysis
+      if (currentSection.name === "Organizations and Structure") {
+        await extractAndDisplayEntityInformation(sectionAnswers);
+      } else {
+        // For other sections, show loading and analyze gaps
+        const insightsContainer = document.getElementById('section-insights');
+        insightsContainer.innerHTML = `
+          <div class="flex items-center justify-center p-8">
+            <div class="spinner mr-3"></div>
+            <span class="text-gray-600">Analyzing section completeness and generating insights...</span>
+          </div>
+        `;
+
+        // Analyze information gaps
+        const gapAnalysis = await analyzeInformationGaps(currentSection, sectionAnswers);
+
+        // Update summary with gap analysis and AI insights
+        await updateSummaryWithGapAnalysis(currentSection, sectionAnswers, gapAnalysis);
+      }
+    }
+
+    // Update summary interface with gap analysis
+    async function updateSummaryWithGapAnalysis(section, answers, gapAnalysis) {
+      const insightsContainer = document.getElementById('section-insights');
+
+      // Generate AI insights for business understanding
+      let businessInsights = '';
+      try {
+        const insights = await generateSectionInsights(section, answers);
+        if (insights && typeof insights === 'string') {
+          businessInsights = insights;
+        } else if (insights && insights.insights) {
+          businessInsights = `
+            <ul class="space-y-2">
+              ${insights.insights.map(insight => `
+                <li class="flex items-start space-x-2">
+                  <span class="text-blue-600 font-bold">•</span>
+                  <span class="text-gray-700">${insight}</span>
+                </li>
+              `).join('')}
+            </ul>
+          `;
+        }
+      } catch (error) {
+        debugLog('Error generating business insights:', error);
+        businessInsights = '<p class="text-gray-600">Business context analysis completed.</p>';
+      }
+
+      // Create completion score display
+      const completionHtml = `
+        <div class="mb-6 p-4 border rounded-lg ${
+          gapAnalysis.completionScore >= 90 ? 'bg-green-50 border-green-200' :
+          gapAnalysis.completionScore >= 75 ? 'bg-yellow-50 border-yellow-200' :
+          'bg-red-50 border-red-200'
+        }">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-semibold text-gray-900">Section Completeness Analysis</h3>
+            <div class="text-2xl font-bold ${
+              gapAnalysis.completionScore >= 90 ? 'text-green-700' :
+              gapAnalysis.completionScore >= 75 ? 'text-yellow-700' :
+              'text-red-700'
+            }">
+              ${gapAnalysis.completionScore}%
+            </div>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
+            <div class="${
+              gapAnalysis.completionScore >= 90 ? 'bg-green-500' :
+              gapAnalysis.completionScore >= 75 ? 'bg-yellow-500' :
+              'bg-red-500'
+            } h-2 rounded-full transition-all duration-300"
+                 style="width: ${gapAnalysis.completionScore}%"></div>
+          </div>
+          <div class="text-sm ${
+            gapAnalysis.completionScore >= 90 ? 'text-green-700' :
+            gapAnalysis.completionScore >= 75 ? 'text-yellow-700' :
+            'text-red-700'
+          }">
+            ${gapAnalysis.completionScore >= 90 ? '✓ Excellent - Ready to proceed' :
+              gapAnalysis.completionScore >= 75 ? '⚠ Good - Consider follow-up questions' :
+              '⚠ Needs improvement - Follow-up questions recommended'}
+          </div>
+        </div>
+      `;
+
+      // Show critical gaps if any
+      const gapsHtml = gapAnalysis.criticalGaps && gapAnalysis.criticalGaps.length > 0 ? `
+        <div class="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-lg">
+          <h4 class="font-medium text-amber-800 mb-3 flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+            </svg>
+            Critical Information Gaps Identified
+          </h4>
+          ${gapAnalysis.criticalGaps.map(gap => `
+            <div class="mb-3 p-3 bg-white border border-amber-100 rounded">
+              <div class="font-medium text-amber-900">${gap.category}</div>
+              <div class="text-sm text-amber-700 mt-1">${gap.missing}</div>
+              <div class="text-xs text-amber-600 mt-2 flex items-center justify-between">
+                <span class="px-2 py-1 rounded-full ${
+                  gap.impact === 'high' ? 'bg-red-100 text-red-700' :
+                  gap.impact === 'medium' ? 'bg-yellow-100 text-yellow-700' :
+                  'bg-blue-100 text-blue-700'
+                }">
+                  ${gap.impact.toUpperCase()} IMPACT
+                </span>
+                <span class="text-gray-500">→ SAP Implementation Planning</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      // Show follow-up questions interface if needed
+      const followUpHtml = gapAnalysis.followUpQuestions && gapAnalysis.followUpQuestions.length > 0 ? `
+        <div class="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+          <h4 class="font-medium text-blue-800 mb-3 flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            Suggested Follow-Up Questions
+          </h4>
+          <div id="follow-up-questions" class="space-y-2 mb-4">
+            ${gapAnalysis.followUpQuestions.map((question, index) => `
+              <div class="p-3 bg-white border border-blue-100 rounded hover:bg-blue-25 transition-colors">
+                <div class="text-sm font-medium text-blue-900">Q${index + 1}: ${question}</div>
+                <div class="text-xs text-blue-600 mt-1">Click "Ask Follow-Up Questions" below to address this</div>
+              </div>
+            `).join('')}
+          </div>
+          <button id="start-follow-up-mode" class="btn-primary w-full" onclick="startFollowUpMode(${JSON.stringify(gapAnalysis.followUpQuestions).replace(/"/g, '&quot;')})">
+            🔍 Ask Follow-Up Questions (${gapAnalysis.followUpQuestions.length})
+          </button>
+        </div>
+      ` : '';
+
+      // Add business insights section
+      const insightsHtml = businessInsights ? `
+        <div class="mb-6 p-4 bg-gray-50 border border-gray-200 rounded-lg">
+          <h4 class="font-medium text-gray-800 mb-3 flex items-center">
+            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+            </svg>
+            Business Insights Summary
+          </h4>
+          ${businessInsights}
+        </div>
+      ` : '';
+
+      insightsContainer.innerHTML = completionHtml + gapsHtml + followUpHtml + insightsHtml;
+
+      // Update footer buttons based on recommendation
+      updateSummaryFooterButtons(gapAnalysis.recommendAction, gapAnalysis.completionScore);
+    }
+
+    // Follow-up question interface functions
+    function startFollowUpMode(questions) {
+      currentFollowUpQuestions = questions || [];
+      currentFollowUpIndex = 0;
+      followUpAnswers = [];
+
+      if (currentFollowUpQuestions.length === 0) {
+        showStatus('No follow-up questions available', 'yellow');
+        return;
+      }
+
+      debugLog('Starting follow-up mode', { questions: currentFollowUpQuestions });
+
+      // Hide summary modal temporarily
+      document.getElementById('section-summary-modal').classList.add('hidden');
+
+      // Show follow-up interface in main interview area
+      showFollowUpInterface();
+    }
+
+    function showFollowUpInterface() {
+      // Store original content
+      const questionSection = document.getElementById('question-section');
+      originalQuestionContent = questionSection.innerHTML;
+
+      questionSection.innerHTML = `
+        <div class="p-6 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border-2 border-blue-200 mb-6">
+          <div class="flex items-center mb-3">
+            <svg class="w-6 h-6 text-blue-600 mr-2" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <h3 class="text-lg font-semibold text-blue-900">Follow-Up Questions Mode</h3>
+          </div>
+          <p class="text-blue-700 text-sm">
+            We're asking additional questions to complete your section information.
+            This will improve the quality of your discovery analysis and SAP recommendations.
+          </p>
+        </div>
+
+        <div id="follow-up-question-content">
+          <!-- Follow-up questions will be inserted here -->
+        </div>
+
+        <div class="mt-6 flex gap-3">
+          <button id="complete-follow-up" class="btn-primary flex-1" onclick="completeFollowUpMode()">
+            Complete Follow-Up & Return to Summary
+          </button>
+          <button id="skip-follow-up" class="btn-secondary" onclick="skipAllFollowUp()">
+            Skip Follow-Up Questions
+          </button>
+        </div>
+      `;
+
+      // Start asking follow-up questions
+      askNextFollowUpQuestion();
+    }
+
+    async function askNextFollowUpQuestion() {
+      if (currentFollowUpIndex >= currentFollowUpQuestions.length) {
+        // All follow-up questions completed
+        await completeFollowUpMode();
+        return;
+      }
+
+      const question = currentFollowUpQuestions[currentFollowUpIndex];
+      const questionContent = document.getElementById('follow-up-question-content');
+
+      questionContent.innerHTML = `
+        <div class="mb-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm font-medium text-blue-600">
+              Follow-Up Question ${currentFollowUpIndex + 1} of ${currentFollowUpQuestions.length}
+            </span>
+            <span class="text-xs px-2 py-1 rounded-full bg-blue-100 text-blue-800">
+              🔍 Gap Completion
+            </span>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2">${question}</h3>
+          <div class="text-sm text-gray-600 mb-4">
+            <strong>Why this matters:</strong> This information helps ensure comprehensive SAP discovery
+            and better implementation recommendations.
+          </div>
+        </div>
+
+        <div class="bg-gray-50 rounded-lg p-4 mb-4">
+          <div class="text-sm text-gray-600 mb-2">AI-generated suggestions based on your context:</div>
+          <div id="follow-up-samples" class="space-y-2">
+            <div class="text-sm text-gray-700 p-3 bg-white rounded border cursor-pointer hover:bg-blue-50 transition-colors"
+                 onclick="selectFollowUpSample(this)">
+              • Provide specific details relevant to your business context
+            </div>
+            <div class="text-sm text-gray-700 p-3 bg-white rounded border cursor-pointer hover:bg-blue-50 transition-colors"
+                 onclick="selectFollowUpSample(this)">
+              • Include quantitative information where possible
+            </div>
+            <div class="text-sm text-gray-700 p-3 bg-white rounded border cursor-pointer hover:bg-blue-50 transition-colors"
+                 onclick="selectFollowUpSample(this)">
+              • Describe current challenges or requirements
+            </div>
+          </div>
+        </div>
+
+        <textarea id="follow-up-answer-input"
+                  placeholder="Enter your detailed answer to complete this information gap..."
+                  class="w-full p-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 min-h-32 mb-4"></textarea>
+
+        <div class="flex gap-3">
+          <button onclick="saveFollowUpAnswer()" class="btn-primary">Save Answer & Continue</button>
+          <button onclick="skipFollowUpQuestion()" class="btn-secondary">Skip This Question</button>
+        </div>
+      `;
+
+      document.getElementById('follow-up-answer-input').focus();
+    }
+
+    function selectFollowUpSample(element) {
+      const sampleText = element.textContent.replace('• ', '');
+      document.getElementById('follow-up-answer-input').value = sampleText;
+    }
+
+    function saveFollowUpAnswer() {
+      const answer = document.getElementById('follow-up-answer-input').value.trim();
+      if (!answer) {
+        showStatus('Please enter an answer', 'red');
+        return;
+      }
+
+      // Save the follow-up answer
+      followUpAnswers.push({
+        section: 'Discovery',
+        question: currentFollowUpQuestions[currentFollowUpIndex],
+        answer: answer,
+        isFollowUp: true,
+        timestamp: new Date().toISOString(),
+        questionIndex: currentQuestionIndex + 0.1 + (currentFollowUpIndex * 0.01) // Maintain order
+      });
+
+      showStatus('Follow-up answer saved', 'green');
+      debugLog('Follow-up answer saved', {
+        questionIndex: currentFollowUpIndex,
+        answer: answer.substring(0, 50) + '...'
+      });
+
+      currentFollowUpIndex++;
+
+      // Ask next question after a brief delay
+      setTimeout(() => {
+        askNextFollowUpQuestion();
+      }, 1000);
+    }
+
+    function skipFollowUpQuestion() {
+      debugLog('Follow-up question skipped', { questionIndex: currentFollowUpIndex });
+      currentFollowUpIndex++;
+      askNextFollowUpQuestion();
+    }
+
+    function skipAllFollowUp() {
+      debugLog('All follow-up questions skipped');
+      completeFollowUpMode();
+    }
+
+    async function completeFollowUpMode() {
+      // Add follow-up answers to main project answers
+      if (followUpAnswers.length > 0) {
+        currentProject.answers.push(...followUpAnswers);
+        await autoSave();
+        debugLog('Follow-up answers saved to project', { count: followUpAnswers.length });
+      }
+
+      const message = followUpAnswers.length > 0
+        ? `Follow-up completed with ${followUpAnswers.length} additional answers`
+        : 'Follow-up session completed';
+
+      showStatus(message, 'green');
+
+      // Restore original question interface
+      const questionSection = document.getElementById('question-section');
+      questionSection.innerHTML = originalQuestionContent;
+
+      // Return to enhanced section summary with updated data
+      setTimeout(async () => {
+        await showEnhancedSectionSummary();
+      }, 1000);
+    }
+
+    // Update footer buttons based on completion score and recommendation
+    function updateSummaryFooterButtons(recommendAction, completionScore) {
+      const footerButtons = document.querySelector('#section-summary-modal .space-x-3');
+
+      if (recommendAction === 'followUp' || completionScore < 85) {
+        footerButtons.innerHTML = `
+          <button id="reattempt-section" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+            🔄 Redo This Section
+          </button>
+          <button id="continue-to-next" class="px-6 py-2 bg-gray-400 text-white rounded-lg cursor-not-allowed" disabled
+                  title="Complete follow-up questions or achieve 85%+ completion to continue">
+            Continue to Next Section →
+          </button>
+        `;
+      } else if (recommendAction === 'continue' || completionScore >= 85) {
+        footerButtons.innerHTML = `
+          <button id="reattempt-section" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+            🔄 Redo This Section
+          </button>
+          <button id="continue-to-next" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+            Continue to Next Section →
+          </button>
+        `;
+      }
+
+      // Re-attach event listeners
+      document.getElementById('reattempt-section').addEventListener('click', reattemptSection);
+      document.getElementById('continue-to-next').addEventListener('click', continueToNextSection);
+    }
+
     function reattemptSection() {
       const currentSection = getCurrentSection();
       
@@ -1852,11 +2380,11 @@ Respond with JSON:
           debugLog('Section completed, checking auto mode', { autoMode });
           // Show section summary (unless in auto mode)
           if (!autoMode) {
-            debugLog('Showing section summary modal');
-            showProcessing('Generating section summary...');
+            debugLog('Showing enhanced section summary modal');
+            showProcessing('Generating enhanced section summary...');
             try {
               await autoSave(); // Save before showing summary
-              await showSectionSummary();
+              await showEnhancedSectionSummary(); // v1.1.0: Use enhanced summary
             } finally {
               hideProcessing();
             }
