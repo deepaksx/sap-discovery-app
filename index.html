@@ -1317,7 +1317,11 @@ Respond with JSON:
         businessInsights = '<p class="text-gray-600">Business context analysis completed.</p>';
       }
 
-      // Create completion score display
+      // Check if follow-ups were completed
+      const followUpCount = answers.filter(a => a.isFollowUp).length;
+      const hasFollowUps = followUpCount > 0;
+
+      // Create completion score display with follow-up indicator
       const completionHtml = `
         <div class="mb-6 p-4 border rounded-lg ${
           gapAnalysis.completionScore >= 90 ? 'bg-green-50 border-green-200' :
@@ -1326,12 +1330,19 @@ Respond with JSON:
         }">
           <div class="flex items-center justify-between mb-3">
             <h3 class="font-semibold text-gray-900">Section Completeness Analysis</h3>
-            <div class="text-2xl font-bold ${
-              gapAnalysis.completionScore >= 90 ? 'text-green-700' :
-              gapAnalysis.completionScore >= 75 ? 'text-yellow-700' :
-              'text-red-700'
-            }">
-              ${gapAnalysis.completionScore}%
+            <div class="flex items-center gap-3">
+              ${hasFollowUps ? `
+                <span class="text-xs px-2 py-1 rounded-full bg-blue-100 text-blue-800">
+                  +${followUpCount} Follow-ups Completed
+                </span>
+              ` : ''}
+              <div class="text-2xl font-bold ${
+                gapAnalysis.completionScore >= 90 ? 'text-green-700' :
+                gapAnalysis.completionScore >= 75 ? 'text-yellow-700' :
+                'text-red-700'
+              }">
+                ${gapAnalysis.completionScore}%
+              </div>
             </div>
           </div>
           <div class="w-full bg-gray-200 rounded-full h-2 mb-2">
@@ -1347,9 +1358,10 @@ Respond with JSON:
             gapAnalysis.completionScore >= 75 ? 'text-yellow-700' :
             'text-red-700'
           }">
-            ${gapAnalysis.completionScore >= 90 ? '✓ Excellent - Ready to proceed' :
-              gapAnalysis.completionScore >= 75 ? '⚠ Good - Consider follow-up questions' :
+            ${gapAnalysis.completionScore >= 90 ? '✓ Excellent - Section completed and ready to proceed' :
+              gapAnalysis.completionScore >= 75 ? '⚠ Good - Consider follow-up questions for better insights' :
               '⚠ Needs improvement - Follow-up questions recommended'}
+            ${hasFollowUps ? ' (Enhanced with follow-up insights)' : ''}
           </div>
         </div>
       `;
