@@ -125,6 +125,9 @@ function createWindow() {
   if (process.env.NODE_ENV === 'development') {
     mainWindow.webContents.openDevTools();
   }
+
+  // Temporarily force dev tools for debugging
+  mainWindow.webContents.openDevTools();
 }
 
 app.whenReady().then(createWindow);
@@ -143,15 +146,24 @@ app.on('activate', () => {
 
 // IPC handlers for file operations
 // Save file directly (for auto-save functionality)
-ipcMain.handle('save-file', async (event, fileName, content) => {
+ipcMain.handle('save-file', async (event, fileName, content, projectName = null) => {
   try {
-    const filePath = path.join(__dirname, 'data', fileName);
-    
-    // Ensure data directory exists
+    let filePath;
+
+    if (projectName) {
+      // Save in project-specific folder
+      const sanitizedProjectName = projectName.replace(/[^a-zA-Z0-9]/g, '_');
+      filePath = path.join(__dirname, 'data', sanitizedProjectName, fileName);
+    } else {
+      // Fallback to data root for backwards compatibility
+      filePath = path.join(__dirname, 'data', fileName);
+    }
+
+    // Ensure target directory exists
     await fs.mkdir(path.dirname(filePath), { recursive: true });
-    
+
     await fs.writeFile(filePath, content, 'utf8');
-    console.log(`File saved: ${fileName}`);
+    console.log(`File saved: ${fileName} in ${projectName ? 'project folder' : 'data folder'}`);
     return { success: true, path: filePath };
   } catch (error) {
     console.error(`Failed to save file ${fileName}:`, error);
@@ -181,17 +193,33 @@ ipcMain.handle('save-file-dialog', async (event, defaultName, content) => {
   return { success: false, canceled: true };
 });
 
-ipcMain.handle('read-file', async (event, fileName) => {
+ipcMain.handle('read-file', async (event, fileName, projectName = null) => {
   try {
-    // First try relative to data directory
-    let filePath = path.join(__dirname, 'data', fileName);
+    let filePath;
+
+    if (projectName) {
+      // Try project-specific folder first
+      const sanitizedProjectName = projectName.replace(/[^a-zA-Z0-9]/g, '_');
+      filePath = path.join(__dirname, 'data', sanitizedProjectName, fileName);
+    } else {
+      // Try data root
+      filePath = path.join(__dirname, 'data', fileName);
+    }
+
     let content = await fs.readFile(filePath, 'utf8');
     return { success: true, content };
   } catch (error) {
     try {
-      // Fallback to absolute path (for backwards compatibility)
-      const content = await fs.readFile(fileName, 'utf8');
-      return { success: true, content };
+      if (projectName) {
+        // Fallback to data root if project folder doesn't have the file
+        filePath = path.join(__dirname, 'data', fileName);
+        const content = await fs.readFile(filePath, 'utf8');
+        return { success: true, content };
+      } else {
+        // Fallback to absolute path (for backwards compatibility)
+        const content = await fs.readFile(fileName, 'utf8');
+        return { success: true, content };
+      }
     } catch (fallbackError) {
       return { success: false, error: fallbackError.message };
     }
@@ -227,9 +255,128 @@ ipcMain.handle('save-config', async (event, config) => {
   }
 });
 
+// Delete all data files
+ipcMain.handle('delete-data-files', async () => {
+  try {
+    const dataDir = path.join(__dirname, 'data');
+    const files = await fs.readdir(dataDir);
+
+    let deletedCount = 0;
+    for (const file of files) {
+      if (file.endsWith('.json')) {
+        const filePath = path.join(dataDir, file);
+        await fs.unlink(filePath);
+        deletedCount++;
+        console.log('Deleted file:', filePath);
+      }
+    }
+
+    return { success: true, deletedCount };
+  } catch (error) {
+    console.error('Error deleting data files:', error);
+    return { success: false, error: error.message };
+  }
+});
+
+// List available project files
+ipcMain.handle('list-project-files', async () => {
+  try {
+    const dataDir = path.join(__dirname, 'data');
+    const projects = [];
+
+    // Check if data directory exists
+    try {
+      await fs.access(dataDir);
+    } catch (error) {
+      return { success: true, projects: [] };
+    }
+
+    const items = await fs.readdir(dataDir, { withFileTypes: true });
+
+    // First, check for project folders
+    for (const item of items) {
+      if (item.isDirectory()) {
+        try {
+          const projectDir = path.join(dataDir, item.name);
+          const projectFiles = await fs.readdir(projectDir);
+
+          // Look for session file in project folder
+          const sessionFile = projectFiles.find(file => file.startsWith('session-') && file.endsWith('.json'));
+
+          if (sessionFile) {
+            const filePath = path.join(projectDir, sessionFile);
+            const content = await fs.readFile(filePath, 'utf8');
+            const data = JSON.parse(content);
+
+            // Extract project name from folder name (preferred) or filename
+            const projectName = item.name.replace(/_/g, ' ');
+
+            projects.push({
+              name: projectName,
+              phase: data.phase || 1,
+              questionIndex: data.questionIndex || 0,
+              hasProjectFolder: true,
+              totalAnswers: data.project?.answers?.length || 0,
+              lastModified: data.timestamp || null,
+              user: data.user?.name || 'Unknown',
+              canContinue: data.phase >= 1 && (data.project?.answers?.length || 0) > 0,
+              hasPhase1Report: !!(data.project?.phase1Report?.fileName)
+            });
+          }
+        } catch (error) {
+          console.warn(`Failed to parse project folder ${item.name}:`, error);
+        }
+      }
+    }
+
+    // Also check for legacy session files in data root (backwards compatibility)
+    for (const item of items) {
+      if (item.isFile() && item.name.startsWith('session-') && item.name.endsWith('.json')) {
+        try {
+          const filePath = path.join(dataDir, item.name);
+          const content = await fs.readFile(filePath, 'utf8');
+          const data = JSON.parse(content);
+
+          // Extract project name from filename
+          const projectName = item.name.replace('session-', '').replace('.json', '').replace(/_/g, ' ');
+
+          // Check if this project already exists in a folder (avoid duplicates)
+          if (!projects.find(p => p.name === projectName)) {
+            projects.push({
+              name: projectName,
+              phase: data.phase || 1,
+              questionIndex: data.questionIndex || 0,
+              hasProjectFolder: false,
+              totalAnswers: data.project?.answers?.length || 0,
+              lastModified: data.timestamp || null,
+              user: data.user?.name || 'Unknown',
+              canContinue: data.phase >= 1 && (data.project?.answers?.length || 0) > 0,
+              hasPhase1Report: !!(data.project?.phase1Report?.fileName)
+            });
+          }
+        } catch (error) {
+          console.warn(`Failed to parse legacy project file ${item.name}:`, error);
+        }
+      }
+    }
+
+    // Sort by last modified (newest first)
+    projects.sort((a, b) => {
+      if (!a.lastModified) return 1;
+      if (!b.lastModified) return -1;
+      return new Date(b.lastModified) - new Date(a.lastModified);
+    });
+
+    return { success: true, projects };
+  } catch (error) {
+    console.error('Error listing project files:', error);
+    return { success: false, error: error.message, projects: [] };
+  }
+});
+
 // AI API calls
 ipcMain.handle('call-ai', async (event, provider, prompt, isJson, apiKey) => {
-  const fetch = require('node-fetch').default;
+  const fetch = require('node-fetch');
   
   try {
     let response;
